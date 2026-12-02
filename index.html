@@ -100,7 +100,7 @@
       cursor: pointer; padding: 0; margin-bottom: 20px; display: block;
     }
     
-    .input-group { margin-bottom: 20px; }
+    .input-group { margin-bottom: 15px; }
     .input-group label { display: block; font-size: 12px; color: #9297a9; margin-bottom: 8px; }
     .input-group input {
       width: 100%; padding: 14px; border-radius: 12px;
@@ -109,7 +109,7 @@
     }
     .input-group input:focus { border-color: #d9c29c; }
 
-    #result-container { display: none; margin-top: 30px; }
+    #result-container, #compat-result { display: none; margin-top: 30px; }
     
     .res-header {
       text-align: center; padding: 30px 20px;
@@ -136,6 +136,7 @@
     .res-card:nth-child(3) { animation-delay: 0.2s; }
     .res-card:nth-child(4) { animation-delay: 0.3s; }
     .res-card:nth-child(5) { animation-delay: 0.4s; }
+    .res-card:nth-child(6) { animation-delay: 0.5s; }
 
     @keyframes slideUp {
       to { opacity: 1; transform: translateY(0); }
@@ -156,6 +157,13 @@
     }
     .share-btn:active { background: #202638; }
 
+    /* Стили для совместимости */
+    .percent-circle {
+      width: 120px; height: 120px; border-radius: 50%;
+      border: 4px solid #e6cc9f; display: flex; justify-content: center; align-items: center;
+      margin: 0 auto 15px; font-size: 32px; font-weight: 700; color: #e6cc9f;
+      box-shadow: 0 0 20px rgba(230, 204, 159, 0.2);
+    }
   </style>
 </head>
 
@@ -194,7 +202,7 @@
             <h3>Астрология</h3>
             <p>Твоя натальная карта</p>
           </div>
-          <div class="item" onclick="showAlert('Совместимость скоро появится ✨')">
+          <div class="item" onclick="goTo('compatibility')">
             <div class="symbol">♡</div>
             <h3>Совместимость</h3>
             <p>Ты и другой человек</p>
@@ -259,6 +267,51 @@
       </div>
     </div>
 
+    <!-- ЭКРАН 3: СОВМЕСТИМОСТЬ -->
+    <div id="screen-compatibility" class="screen">
+      <button class="back-btn" onclick="goTo('home')">← Назад</button>
+      
+      <h1 style="font-size: 28px; margin-bottom: 10px;">Совместимость</h1>
+      <p style="color: #aab0c0; font-size: 13px; line-height: 1.5; margin-bottom: 25px;">
+        Узнай, насколько вы подходите друг другу. Введи обе даты рождения.
+      </p>
+
+      <div class="input-group">
+        <label>Ваша дата рождения</label>
+        <input type="date" id="date1">
+      </div>
+      <div class="input-group">
+        <label>Дата рождения партнера</label>
+        <input type="date" id="date2">
+      </div>
+
+      <button class="main-button" onclick="calculateCompatibility()" style="margin-top: 10px;">Проверить союз</button>
+
+      <div id="compat-result">
+        <div class="res-header">
+          <div class="percent-circle" id="compat-percent">85%</div>
+          <div class="result-title" id="compat-title" style="font-size: 18px;">Идеальный тандем</div>
+        </div>
+
+        <div class="res-card">
+          <div class="res-card-title">🔥 Динамика</div>
+          <p id="compat-dynamic">Текст</p>
+        </div>
+        <div class="res-card">
+          <div class="res-card-title">💚 Сильные стороны</div>
+          <p id="compat-pros">Текст</p>
+        </div>
+        <div class="res-card">
+          <div class="res-card-title">⚠️ Зоны риска</div>
+          <p id="compat-cons">Текст</p>
+        </div>
+        <div class="res-card">
+          <div class="res-card-title">💡 Совет</div>
+          <p id="compat-advice">Текст</p>
+        </div>
+      </div>
+    </div>
+
   </main>
 
   <script>
@@ -300,6 +353,7 @@
       window.scrollTo(0, 0);
     }
 
+    // === БАЗА ЗНАНИЙ ДЛЯ ЛИЧНОСТИ ===
     const numerologyData = {
       1: { title: "Лидер", essence: "Ты — первопроходец. Твоя энергия направлена на действие, независимость и достижение целей. Ты не любишь ждать и предпочитаешь брать инициативу в свои руки.", strengths: "Решительность, смелость, харизма, умение вести за собой и брать ответственность.", weaknesses: "Эгоцентризм, упрямство, нетерпимость к чужим ошибкам.", advice: "Учись слушать других. Настоящий лидер не тот, кто давит авторитетом, а тот, кто вдохновляет." },
       2: { title: "Дипломат", essence: "Ты — мастер отношений. Твоя жизнь строится на партнерстве, гармонии и умении находить общий язык с людьми. Ты чувствуешь эмоции окружающих.", strengths: "Эмпатия, тактичность, умение сглаживать конфликты, верность.", weaknesses: "Нерешительность, зависимость от чужого мнения, обидчивость.", advice: "Не бойся отстаивать свои границы. Умение говорить 'нет' сохраняет твою энергию." },
@@ -315,24 +369,30 @@
       33: { title: "Учитель", essence: "Мастер-число. Ты — источник безусловной любви и мудрости. Ты способен исцелять других и вести их к свету.", strengths: "Сострадание, духовное наставничество, мудрость.", weaknesses: "Жертвенность, желание спасать тех, кто не просит.", advice: "Твоя главная задача — научить других любить себя, а для этого нужно показать пример." }
     };
 
+    // === БАЗА ЗНАНИЙ ДЛЯ СОВМЕСТИМОСТИ ===
+    const compatData = {
+      1: { title: "Творческий союз", percent: "92%", dynamic: "Вы оба — яркие личности, которые умеют вдохновлять друг друга на новые свершения. Скучно вам точно не будет.", pros: "Много смеха, общих идей, спонтанных приключений и легкого отношения к жизни.", cons: "Можете соревноваться за внимание или забывать о бытовых вещах.", advice: "Учитесь делить обязанности и иногда спускайтесь с небес на землю." },
+      2: { title: "Глубокая связь", percent: "88%", dynamic: "Вы — два эмпатичных человека, которые чувствуют друг друга без слов. Ваш союз строится на доверии и поддержке.", pros: "Вы всегда готовы выслушать, понять и поддержать в трудную минуту.", cons: "Склонность к излишним переживаниям, обидчивости или замалчиванию проблем.", advice: "Говорите о том, что вас беспокоит, прямо, а не ждите, пока партнер догадается сам." },
+      3: { title: "Пламенный союз", percent: "80%", dynamic: "Между вами есть мощная химия и страсть. Вы отлично проводите время вместе, но иногда ваши интересы могут сталкиваться.", pros: "Яркие эмоции, приключения, общие цели и желание расти.", cons: "Борьба за лидерство, вспышки гнева, нежелание уступать.", advice: "Помните, что вы — команда, а не соперники. Учитесь договариваться." },
+      4: { title: "Стабильный тандем", percent: "95%", dynamic: "Вы — воплощение надежности и уюта. Ваш союз строится на общих ценностях, быте и стремлении к стабильности.", pros: "Верность, забота, умение создавать комфортную атмосферу.", cons: "Может стать скучновато, если вы не будете добавлять в жизнь немного романтики.", advice: "Не забывайте делать друг другу приятные сюрпризы и разнообразить досуг." },
+      5: { title: "Родственные души", percent: "85%", dynamic: "Вы — мастера общения. Вам легко друг с другом, вы можете часами разговаривать и делиться переживаниями.", pros: "Взаимопонимание, легкость, умение поддержать в любой ситуации.", cons: "Можете застрять в 'зоне комфорта' и избегать обсуждения серьезных проблем.", advice: "Используйте вашу связь, чтобы вместе расти и решать сложные задачи." },
+      6: { title: "Семейный очаг", percent: "90%", dynamic: "Вы — идеальная пара для создания семьи. Ваши отношения полны заботы, тепла и желания строить общее будущее.", pros: "Ответственность, любовь, умение создавать домашний уют.", cons: "Риск взвалить на себя слишком много обязательств и забыть о своих желаниях.", advice: "Не забывайте о личном пространстве и романтике вдвоем." },
+      7: { title: "Духовный союз", percent: "82%", dynamic: "Вы связаны на глубоком, ментальном уровне. Вам интересно вместе познавать мир, философствовать и искать смыслы.", pros: "Единство взглядов, интеллектуальная близость, свобода.", cons: "Можете казаться окружающим холодными или отстраненными.", advice: "Периодически спускайтесь на землю — обнимайтесь и говорите о простых, бытовых вещах." },
+      8: { title: "Испытание", percent: "75%", dynamic: "Это союз, который требует работы, но способен дать огромный рост. Вы можете учить друг друга терпению и компромиссам.", pros: "Сильные эмоции, глубокая привязанность, возможность для личностного роста.", cons: "Непонимание, разные темпы, возможные конфликты на почве быта.", advice: "Принимайте партнера таким, какой он есть. Учитесь слушать без осуждения." }
+    };
+
     let currentResult = null;
 
     function calculateNumerology() {
       const dateInput = document.getElementById('birthdate').value;
-      if (!dateInput) {
-        showAlert("Пожалуйста, выберите дату рождения!");
-        return;
-      }
+      if (!dateInput) return showAlert("Выберите дату рождения!");
 
       const digits = dateInput.replace(/\D/g, '');
       let sum = 0;
-      for (let char of digits) {
-        sum += parseInt(char);
-      }
-
+      for (let char of digits) sum += parseInt(char);
+      
       let finalNumber = reduceToSingle(sum);
       const data = numerologyData[finalNumber] || numerologyData[9]; 
-      
       currentResult = finalNumber;
 
       document.getElementById('res-num').textContent = finalNumber;
@@ -342,13 +402,43 @@
       document.getElementById('res-weaknesses').textContent = data.weaknesses;
       document.getElementById('res-advice').textContent = data.advice;
       
-      const container = document.getElementById('result-container');
-      container.style.display = 'block';
-      
-      setTimeout(() => {
-        container.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      }, 100);
+      document.getElementById('result-container').style.display = 'block';
+      setTimeout(() => document.getElementById('result-container').scrollIntoView({ behavior: 'smooth', block: 'start' }), 100);
+      if (tg) tg.HapticFeedback.notificationOccurred('success');
+    }
 
+    function calculateCompatibility() {
+      const d1 = document.getElementById('date1').value;
+      const d2 = document.getElementById('date2').value;
+      
+      if (!d1 || !d2) return showAlert("Введите обе даты рождения!");
+
+      const getNum = (dateStr) => {
+        const digits = dateStr.replace(/\D/g, '');
+        let sum = 0;
+        for (let char of digits) sum += parseInt(char);
+        return reduceToSingle(sum);
+      };
+
+      const num1 = getNum(d1);
+      const num2 = getNum(d2);
+      
+      // Вычисляем разницу для выбора типа отношений (от 1 до 8)
+      let diff = Math.abs(num1 - num2);
+      if (diff === 0) diff = 8; // Если числа одинаковые, берем последний тип
+      if (diff > 8) diff = 1;
+      
+      const data = compatData[diff];
+
+      document.getElementById('compat-percent').textContent = data.percent;
+      document.getElementById('compat-title').textContent = data.title;
+      document.getElementById('compat-dynamic').textContent = data.dynamic;
+      document.getElementById('compat-pros').textContent = data.pros;
+      document.getElementById('compat-cons').textContent = data.cons;
+      document.getElementById('compat-advice').textContent = data.advice;
+
+      document.getElementById('compat-result').style.display = 'block';
+      setTimeout(() => document.getElementById('compat-result').scrollIntoView({ behavior: 'smooth', block: 'start' }), 100);
       if (tg) tg.HapticFeedback.notificationOccurred('success');
     }
 
@@ -359,9 +449,6 @@
       return reduceToSingle(sum); 
     }
 
-    // ==========================================
-    // ИСПРАВЛЕННАЯ ФУНКЦИЯ ПОДЕЛИТЬСЯ
-    // ==========================================
     function shareResult() {
       const title = document.getElementById('res-title').textContent;
       const text = `Моё Число Судьбы в ZODIO — ${currentResult} (${title})!\nУзнай и ты свой скрытый потенциал ✨\nhttps://mushakov98-max.github.io/zodio-miniapp/`;
@@ -370,32 +457,19 @@
       textArea.value = text;
       textArea.style.position = "fixed";
       textArea.style.left = "-999999px";
-      textArea.style.top = "-999999px";
       document.body.appendChild(textArea);
-      
-      textArea.focus();
-      textArea.select();
+      textArea.focus(); textArea.select();
       
       try {
         const successful = document.execCommand('copy');
         document.body.removeChild(textArea);
-        
         if (successful) {
-          if (tg) {
-            tg.showAlert('Результат скопирован! 📋\nВставь его в любой чат или отправь другу.');
-          } else {
-            alert('Результат скопирован!');
-          }
-        } else {
-          throw new Error('Copy command failed');
-        }
+          if (tg) tg.showAlert('Результат скопирован! 📋');
+          else alert('Результат скопирован!');
+        } else throw new Error('Copy failed');
       } catch (err) {
         document.body.removeChild(textArea);
-        if (tg) {
-          tg.showAlert('Не удалось скопировать автоматически. Зажми текст ниже, чтобы скопировать вручную.');
-        } else {
-          alert('Ошибка копирования.');
-        }
+        if (tg) tg.showAlert('Не удалось скопировать.');
       }
     }
   </script>
