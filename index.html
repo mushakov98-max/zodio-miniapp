@@ -23,7 +23,6 @@
       padding: 28px 0 40px;
     }
 
-    /* Экраны */
     .screen { display: none; animation: fadeIn 0.3s ease; }
     .screen.active { display: block; }
 
@@ -96,7 +95,6 @@
       margin-top: 30px; border-top: 1px solid #303447; color: #aab0c0; font-size: 11px;
     }
 
-    /* --- Калькулятор --- */
     .back-btn {
       background: none; border: none; color: #e6cc9f; font-size: 24px;
       cursor: pointer; padding: 0; margin-bottom: 20px; display: block;
@@ -111,7 +109,6 @@
     }
     .input-group input:focus { border-color: #d9c29c; }
 
-    /* --- Результат --- */
     #result-container { display: none; margin-top: 30px; }
     
     .res-header {
@@ -233,7 +230,6 @@
 
       <button class="main-button" onclick="calculateNumerology()">Рассчитать код</button>
 
-      <!-- Блок результата -->
       <div id="result-container">
         <div class="res-header">
           <div class="result-number" id="res-num">7</div>
@@ -304,7 +300,6 @@
       window.scrollTo(0, 0);
     }
 
-    // === РАСШИРЕННАЯ БАЗА ЗНАНИЙ ===
     const numerologyData = {
       1: { 
         title: "Лидер", 
@@ -436,17 +431,50 @@
       return reduceToSingle(sum); 
     }
 
+    // === ОБНОВЛЕННАЯ ФУНКЦИЯ ПОДЕЛИТЬСЯ ===
     function shareResult() {
       const title = document.getElementById('res-title').textContent;
-      const text = `Моё Число Судьбы в ZODIO — ${currentResult} (${title})! Узнай и ты свой скрытый потенциал ✨`;
-      const url = 'https://mushakov98-max.github.io/zodio-miniapp/';
+      const text = `Моё Число Судьбы в ZODIO — ${currentResult} (${title})! Узнай и ты свой скрытый потенциал ✨\nhttps://mushakov98-max.github.io/zodio-miniapp/`;
       
       if (tg) {
-        tg.switchInlineQuery(`Узнай своё Число Судьбы в ZODIO! Моё число — ${currentResult} (${title}). Открой приложение: ${url}`, ['users', 'groups']);
+        try {
+          tg.switchInlineQuery(`Моё Число Судьбы в ZODIO — ${currentResult} (${title}). Открой приложение:`, ['users', 'groups']);
+        } catch (e) {
+          copyToClipboard(text);
+        }
       } else {
-        navigator.clipboard.writeText(`${text}\n${url}`);
-        showAlert('Ссылка скопирована в буфер обмена!');
+        copyToClipboard(text);
       }
+    }
+
+    function copyToClipboard(text) {
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(() => {
+          if (tg) tg.showAlert('Текст с результатом скопирован! Вставь его в любой чат.');
+          else alert('Текст скопирован!');
+        }).catch(() => fallbackCopy(text));
+      } else {
+        fallbackCopy(text);
+      }
+    }
+
+    function fallbackCopy(text) {
+      const textArea = document.createElement("textarea");
+      textArea.value = text;
+      textArea.style.position = "fixed";
+      textArea.style.left = "-999999px";
+      textArea.style.top = "-999999px";
+      document.body.appendChild(textArea);
+      textArea.focus();
+      textArea.select();
+      try {
+        document.execCommand('copy');
+        if (tg) tg.showAlert('Текст с результатом скопирован! Вставь его в любой чат.');
+        else alert('Текст скопирован!');
+      } catch (err) {
+        if (tg) tg.showAlert('Не удалось скопировать текст.');
+      }
+      textArea.remove();
     }
   </script>
 </body>
