@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10131e">
+  <title>ZODIO — Познай себя глубже</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #10131e;
+      color: #f3eadb;
+    }
+
+    .container {
+      width: min(100% - 36px, 480px);
+      margin: auto;
+      padding: 28px 0 40px;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 34px;
+    }
+
+    .logo {
+      color: #e6cc9f;
+      font-size: 29px;
+      font-weight: 700;
+      letter-spacing: 5px;
+    }
+
+    .subtitle {
+      color: #9297a9;
+      font-size: 10px;
+      letter-spacing: 2px;
+      margin-top: 5px;
+    }
+
+    .profile {
+      border: 1px solid #444354;
+      border-radius: 50%;
+      width: 43px;
+      height: 43px;
+      display: grid;
+      place-items: center;
+      color: #e6cc9f;
+      font-size: 19px;
+      overflow: hidden;
+    }
+
+    .profile img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: 34px 24px;
+      border: 1px solid #34384a;
+      border-radius: 22px;
+      background:
+        radial-gradient(ellipse at 85% 10%, #44405a 0%, transparent 50%),
+        linear-gradient(145deg, #24283b, #171b2a 65%, #292538);
+      margin-bottom: 32px;
+    }
+
+    .eyebrow {
+      color: #d8bd91;
+      font-size: 10px;
+      letter-spacing: 2px;
+      margin-bottom: 17px;
+    }
+
+    h1 {
+      font-size: 35px;
+      line-height: 1.15;
+      font-weight: 500;
+      margin: 0 0 15px;
+    }
+
+    .hero p {
+      color: #c0c1ce;
+      line-height: 1.6;
+      font-size: 14px;
+      margin-bottom: 25px;
+    }
+
+    .main-button {
+      display: block;
+      width: 100%;
+      padding: 16px;
+      border: 0;
+      border-radius: 12px;
+      background: #d9c29c;
+      color: #171923;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    h2 {
+      font-size: 19px;
+      font-weight: 500;
+      margin: 0 0 17px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .item {
+      min-height: 125px;
+      padding: 18px 15px;
+      border-radius: 15px;
+      background: #202638;
+      border: 1px solid #30364a;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+
+    .item:active {
+      transform: scale(0.97);
+      border-color: #e6cc9f;
+    }
+
+    .symbol {
+      color: #e6cc9f;
+      font-size: 25px;
+      margin-bottom: 13px;
+    }
+
+    .item h3 {
+      font-size: 14px;
+      margin: 0 0 7px;
+      font-weight: 600;
+    }
+
+    .item p {
+      color: #aab0c0;
+      font-size: 11px;
+      margin: 0;
+      line-height: 1.4;
+    }
+
+    .footer {
+      display: flex;
+      justify-content: space-around;
+      padding-top: 25px;
+      margin-top: 30px;
+      border-top: 1px solid #303447;
+      color: #aab0c0;
+      font-size: 11px;
+    }
+
+    button:active {
+      transform: scale(0.98);
+    }
+  </style>
+</head>
+
+<body>
+  <main class="container">
+
+    <header>
+      <div>
+        <div class="logo">ZODIO</div>
+        <div class="subtitle">YOUR PERSONAL COSMOS</div>
+      </div>
+      <div class="profile" id="profile">♙</div>
+    </header>
+
+    <section class="hero">
+      <div class="eyebrow" id="eyebrow">ТВОЯ ИСТОРИЯ НАЧИНАЕТСЯ ЗДЕСЬ</div>
+      <h1>Познай себя глубже.</h1>
+      <p>
+        Исследуй свою личность, жизненные сценарии,
+        отношения и возможности через астрологию
+        и нумерологию.
+      </p>
+      <button class="main-button" id="openProfile">
+        Открыть свой профиль
+      </button>
+    </section>
+
+    <section>
+      <h2>Исследуй себя</h2>
+
+      <div class="grid">
+        <div class="item" data-feature="numerology">
+          <div class="symbol">✧</div>
+          <h3>Нумерология</h3>
+          <p>Твой жизненный код</p>
+        </div>
+
+        <div class="item" data-feature="astrology">
+          <div class="symbol">☾</div>
+          <h3>Астрология</h3>
+          <p>Твоя натальная карта</p>
+        </div>
+
+        <div class="item" data-feature="compatibility">
+          <div class="symbol">♡</div>
+          <h3>Совместимость</h3>
+          <p>Ты и другой человек</p>
+        </div>
+
+        <div class="item" data-feature="ai">
+          <div class="symbol">✦</div>
+          <h3>ИИ-консультант</h3>
+          <p>Ответы на твои вопросы</p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>Главная</span>
+      <span>Мои расчёты</span>
+      <span>Профиль</span>
+    </footer>
+
+  </main>
+
+  <script>
+    // === Telegram WebApp инициализация ===
+    const tg = window.Telegram?.WebApp;
+
+    if (tg) {
+      // Разворачиваем на весь экран и настраиваем цвета
+      tg.expand();
+      tg.setHeaderColor('#10131e');
+      tg.setBackgroundColor('#10131e');
+      tg.ready();
+
+      // Скрываем кнопку "Назад" на главном экране
+      tg.BackButton.hide();
+
+      // Данные пользователя
+      const user = tg.initDataUnsafe?.user;
+
+      if (user) {
+        // Аватар или первая буква имени
+        const profileEl = document.getElementById('profile');
+        if (user.photo_url) {
+          profileEl.innerHTML = `<img src="${user.photo_url}" alt="">`;
+        } else {
+          profileEl.textContent = (user.first_name || 'U')[0].toUpperCase();
+        }
+
+        // Приветствие по имени
+        const name = user.first_name ? user.first_name.toUpperCase() : 'ГОСТЬ';
+        document.getElementById('eyebrow').textContent =
+          `ПРИВЕТ, ${name}! ТВОЯ ИСТОРИЯ НАЧИНАЕТСЯ ЗДЕСЬ`;
+      }
+
+      // Кнопка "Открыть профиль"
+      document.getElementById('openProfile').addEventListener('click', () => {
+        tg.showAlert('Скоро здесь появится твой профиль ZODIO');
+      });
+
+      // Клики по карточкам
+      document.querySelectorAll('.item').forEach((item) => {
+        item.addEventListener('click', () => {
+          const feature = item.dataset.feature;
+          tg.showAlert(`Раздел "${item.querySelector('h3').textContent}" скоро появится ✨`);
+          // Здесь можно добавить HapticFeedback:
+          // tg.HapticFeedback.impactOccurred('light');
+        });
+      });
+
+    } else {
+      // Fallback для браузера (вне Telegram)
+      console.warn('Приложение открыто вне Telegram — используется fallback');
+
+      document.getElementById('openProfile').addEventListener('click', () => {
+        alert('Скоро здесь появится твой профиль ZODIO');
+      });
+
+      document.querySelectorAll('.item').forEach((item) => {
+        item.addEventListener('click', () => {
+          alert(`Раздел "${item.querySelector('h3').textContent}" скоро появится ✨`);
+        });
+      });
+    }
+  </script>
+</body>
+</html>
