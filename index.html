@@ -71,7 +71,8 @@
     .hero p { color: #c0c1ce; line-height: 1.6; font-size: 14px; margin-bottom: 25px; }
 
     .main-button {
-      display: block; width: 100%; padding: 16px; border: 0; border-radius: 12px;
+      display: flex; justify-content: center; align-items: center; gap: 10px;
+      width: 100%; padding: 16px; border: 0; border-radius: 12px;
       background: #d9c29c; color: #171923; font-size: 14px; font-weight: 700;
       cursor: pointer; transition: transform 0.1s;
     }
@@ -95,7 +96,7 @@
       margin-top: 30px; border-top: 1px solid #303447; color: #aab0c0; font-size: 11px;
     }
 
-    /* --- Стили для калькулятора --- */
+    /* --- Калькулятор --- */
     .back-btn {
       background: none; border: none; color: #e6cc9f; font-size: 24px;
       cursor: pointer; padding: 0; margin-bottom: 20px; display: block;
@@ -110,15 +111,53 @@
     }
     .input-group input:focus { border-color: #d9c29c; }
 
-    .result-box {
-      margin-top: 30px; padding: 24px; border-radius: 16px;
+    /* --- Результат --- */
+    #result-container { display: none; margin-top: 30px; }
+    
+    .res-header {
+      text-align: center; padding: 30px 20px;
       background: linear-gradient(145deg, #24283b, #171b2a);
-      border: 1px solid #34384a; text-align: center;
-      display: none; animation: fadeIn 0.4s ease;
+      border: 1px solid #34384a; border-radius: 20px;
+      margin-bottom: 16px; position: relative; overflow: hidden;
     }
-    .result-number { font-size: 54px; color: #e6cc9f; font-weight: 700; margin-bottom: 10px; line-height: 1; }
-    .result-title { font-size: 16px; font-weight: 600; margin-bottom: 12px; }
-    .result-desc { font-size: 13px; color: #aab0c0; line-height: 1.5; }
+    .res-header::before {
+      content: ''; position: absolute; top: -50%; left: -50%;
+      width: 200%; height: 200%;
+      background: radial-gradient(circle, rgba(230,204,159,0.1) 0%, transparent 60%);
+      pointer-events: none;
+    }
+    .result-number { font-size: 64px; color: #e6cc9f; font-weight: 700; margin-bottom: 5px; line-height: 1; }
+    .result-title { font-size: 20px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; }
+
+    .res-card {
+      background: #1a1e2d; border: 1px solid #2c3245;
+      border-radius: 16px; padding: 18px; margin-bottom: 12px;
+      opacity: 0; transform: translateY(10px);
+      animation: slideUp 0.4s ease forwards;
+    }
+    .res-card:nth-child(2) { animation-delay: 0.1s; }
+    .res-card:nth-child(3) { animation-delay: 0.2s; }
+    .res-card:nth-child(4) { animation-delay: 0.3s; }
+    .res-card:nth-child(5) { animation-delay: 0.4s; }
+
+    @keyframes slideUp {
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .res-card-title {
+      font-size: 12px; color: #d8bd91; letter-spacing: 1px;
+      text-transform: uppercase; margin-bottom: 8px;
+      display: flex; align-items: center; gap: 8px;
+    }
+    .res-card p { margin: 0; font-size: 14px; line-height: 1.5; color: #c0c1ce; }
+    
+    .share-btn {
+      margin-top: 10px; background: transparent; border: 1px solid #444354;
+      color: #f3eadb; padding: 14px; border-radius: 12px; font-size: 14px;
+      width: 100%; cursor: pointer; display: flex; justify-content: center; align-items: center; gap: 8px;
+      transition: background 0.2s;
+    }
+    .share-btn:active { background: #202638; }
 
   </style>
 </head>
@@ -178,13 +217,13 @@
       </footer>
     </div>
 
-    <!-- ЭКРАН 2: НУМЕРОЛОГИЯ (Калькулятор) -->
+    <!-- ЭКРАН 2: НУМЕРОЛОГИЯ -->
     <div id="screen-numerology" class="screen">
       <button class="back-btn" onclick="goTo('home')">← Назад</button>
       
       <h1 style="font-size: 28px; margin-bottom: 10px;">Число Судьбы</h1>
       <p style="color: #aab0c0; font-size: 13px; line-height: 1.5; margin-bottom: 25px;">
-        Введи свою дату рождения. Мы сложим все цифры, чтобы узнать твой главный жизненный код.
+        Введи свою дату рождения, чтобы узнать свой главный жизненный код и скрытый потенциал.
       </p>
 
       <div class="input-group">
@@ -192,32 +231,49 @@
         <input type="date" id="birthdate">
       </div>
 
-      <button class="main-button" onclick="calculateNumerology()">Рассчитать</button>
+      <button class="main-button" onclick="calculateNumerology()">Рассчитать код</button>
 
-      <div class="result-box" id="result-box">
-        <div class="result-number" id="res-num">7</div>
-        <div class="result-title" id="res-title">Аналитик</div>
-        <div class="result-desc" id="res-desc">Текст...</div>
+      <!-- Блок результата -->
+      <div id="result-container">
+        <div class="res-header">
+          <div class="result-number" id="res-num">7</div>
+          <div class="result-title" id="res-title">Аналитик</div>
+        </div>
+
+        <div class="res-card">
+          <div class="res-card-title">✨ Суть</div>
+          <p id="res-essence">Текст</p>
+        </div>
+        <div class="res-card">
+          <div class="res-card-title">💪 Сильные стороны</div>
+          <p id="res-strengths">Текст</p>
+        </div>
+        <div class="res-card">
+          <div class="res-card-title">🌱 Зоны роста</div>
+          <p id="res-weaknesses">Текст</p>
+        </div>
+        <div class="res-card">
+          <div class="res-card-title">💡 Совет</div>
+          <p id="res-advice">Текст</p>
+        </div>
+
+        <button class="share-btn" onclick="shareResult()">
+          <span>📤</span> Поделиться результатом
+        </button>
       </div>
     </div>
 
   </main>
 
   <script>
-    // === Telegram WebApp инициализация ===
     const tg = window.Telegram?.WebApp;
     
-    // Настраиваем кнопку "Назад" в Telegram
     if (tg) {
       tg.expand();
       tg.setHeaderColor('#10131e');
       tg.setBackgroundColor('#10131e');
       tg.ready();
-      
-      // Слушаем системную кнопку "Назад"
-      tg.BackButton.onClick(() => {
-        goTo('home');
-      });
+      tg.BackButton.onClick(() => goTo('home'));
 
       const user = tg.initDataUnsafe?.user;
       if (user) {
@@ -232,47 +288,111 @@
       }
     }
 
-    // Вспомогательные функции
     function showAlert(text) {
       if (tg) tg.showAlert(text);
       else alert(text);
     }
 
-    // === Навигация ===
     function goTo(screenId) {
-      // Скрываем все экраны
       document.querySelectorAll('.screen').forEach(el => el.classList.remove('active'));
-      
-      // Показываем нужный
       document.getElementById('screen-' + screenId).classList.add('active');
       
-      // Управляем кнопкой "Назад" в Telegram
       if (tg) {
-        if (screenId === 'home') {
-          tg.BackButton.hide();
-        } else {
-          tg.BackButton.show();
-        }
+        if (screenId === 'home') tg.BackButton.hide();
+        else tg.BackButton.show();
       }
-      // Прокрутка наверх
       window.scrollTo(0, 0);
     }
 
-    // === Логика Нумерологии ===
+    // === РАСШИРЕННАЯ БАЗА ЗНАНИЙ ===
     const numerologyData = {
-      1: { title: "Лидер", desc: "Ты независим, амбициозен и обладаешь сильной волей. Твоя задача — вести за собой и не бояться брать ответственность." },
-      2: { title: "Дипломат", desc: "Ты чувствителен, умеешь слушать и находить компромиссы. Твоя сила — в партнерстве и умении объединять людей." },
-      3: { title: "Творец", desc: "Ты полон идей, энергичен и любишь быть в центре внимания. Твой талант — вдохновлять других через творчество." },
-      4: { title: "Строитель", desc: "Ты практичен, надежен и ценишь стабильность. Твоя суперсила — превращать хаос в структуру и доводить дела до конца." },
-      5: { title: "Искатель", desc: "Ты свободолюбив, любопытен и быстро адаптируешься. Твоя жизнь — это постоянное движение и новые впечатления." },
-      6: { title: "Хранитель", desc: "Ты заботлив, гармоничен и ценишь семью. Твоя миссия — создавать уют, помогать другим и нести красоту в мир." },
-      7: { title: "Аналитик", desc: "Ты глубок, задумчив и любишь копаться в деталях. Твоя сила — в интуиции и умении находить скрытые смыслы." },
-      8: { title: "Магнат", desc: "Ты обладаешь деловой хваткой и внутренней силой. Твоя задача — управлять ресурсами и достигать материального успеха." },
-      9: { title: "Мудрец", desc: "Ты сострадателен, идеалистичен и смотришь на мир шире других. Твоя миссия — служить людям и нести добро." },
-      11: { title: "Провидец", desc: "Мастер-число. Ты обладаешь высокой интуицией и вдохновляешь окружающих. Твоя жизнь полна озарений и духовных открытий." },
-      22: { title: "Архитектор", desc: "Мастер-число. Ты способен реализовывать грандиозные проекты, которые меняют мир к лучшему." },
-      33: { title: "Учитель", desc: "Мастер-число. Ты — источник безусловной любви и мудрости, помогающий другим исцеляться." }
+      1: { 
+        title: "Лидер", 
+        essence: "Ты — первопроходец. Твоя энергия направлена на действие, независимость и достижение целей. Ты не любишь ждать и предпочитаешь брать инициативу в свои руки.",
+        strengths: "Решительность, смелость, харизма, умение вести за собой и брать ответственность.",
+        weaknesses: "Эгоцентризм, упрямство, нетерпимость к чужим ошибкам.",
+        advice: "Учись слушать других. Настоящий лидер не тот, кто давит авторитетом, а тот, кто вдохновляет."
+      },
+      2: { 
+        title: "Дипломат", 
+        essence: "Ты — мастер отношений. Твоя жизнь строится на партнерстве, гармонии и умении находить общий язык с людьми. Ты чувствуешь эмоции окружающих.",
+        strengths: "Эмпатия, тактичность, умение сглаживать конфликты, верность.",
+        weaknesses: "Нерешительность, зависимость от чужого мнения, обидчивость.",
+        advice: "Не бойся отстаивать свои границы. Умение говорить 'нет' сохраняет твою энергию."
+      },
+      3: { 
+        title: "Творец", 
+        essence: "Ты — муза и генератор идей. Твоя жизнь — это самовыражение. Ты приносишь радость, легкость и вдохновение в любой коллектив.",
+        strengths: "Креативность, оптимизм, коммуникабельность, артистизм.",
+        weaknesses: "Поверхностность, разбрасывание энергией, склонность к драме.",
+        advice: "Найди дисциплину в своем творчестве. Идея без реализации — просто мечта."
+      },
+      4: { 
+        title: "Строитель", 
+        essence: "Ты — фундамент этого мира. Ты ценишь порядок, стабильность и труд. Ты из тех, кто превращает хаос в систему и доводит начатое до конца.",
+        strengths: "Ответственность, трудолюбие, надежность, практичность.",
+        weaknesses: "Консерватизм, упертость, страх перемен.",
+        advice: "Иногда позволь себе отпустить контроль. Жизнь не всегда идет по плану, и это нормально."
+      },
+      5: { 
+        title: "Искатель", 
+        essence: "Ты — дух свободы. Тебя манит все новое, неизведанное и динамичное. Ты быстро адаптируешься и не терпишь рутины и ограничений.",
+        strengths: "Любознательность, гибкость, страсть к приключениям, быстрый ум.",
+        weaknesses: "Импульсивность, непоседливость, страх обязательств.",
+        advice: "Свобода — это не отсутствие обязательств, а умение выбирать то, чему ты верен."
+      },
+      6: { 
+        title: "Хранитель", 
+        essence: "Ты — сердце мира. Твоя миссия — заботиться, создавать уют и нести красоту. Ты чувствуешь ответственность за близких и ценишь семью.",
+        strengths: "Забота, гармония, верность, эстетический вкус.",
+        weaknesses: "Жертвенность, гиперопека, перфекционизм.",
+        advice: "Сначала позаботься о себе, затем о других. Пустой сосуд не может наполнить другой."
+      },
+      7: { 
+        title: "Аналитик", 
+        essence: "Ты — философ и исследователь. Тебе важно докопаться до истины, понять смысл вещей. Ты часто ищешь уединения для размышлений.",
+        strengths: "Глубокий ум, интуиция, аналитика, самодостаточность.",
+        weaknesses: "Отстраненность, недоверие, склонность к одиночеству.",
+        advice: "Доверяй не только логике, но и чувствам. Не позволяй уму мешать сердцу."
+      },
+      8: { 
+        title: "Магнат", 
+        essence: "Ты рожден управлять ресурсами и людьми. Твоя арена — финансы, бизнес и власть. Ты обладаешь внутренним стержнем и силой воли.",
+        strengths: "Амбициозность, лидерство, стратегическое мышление, выносливость.",
+        weaknesses: "Трудоголизм, меркантильность, авторитарность.",
+        advice: "Истинное богатство — не в деньгах, а в балансе. Не забывай отдыхать и любить."
+      },
+      9: { 
+        title: "Мудрец", 
+        essence: "Ты — душа мира. Ты смотришь на вещи глобально, обладаешь состраданием и хочешь сделать мир лучше. Твоя жизнь полна завершений и трансформаций.",
+        strengths: "Идеализм, щедрость, терпимость, мудрость.",
+        weaknesses: "Разочарование в людях, склонность к иллюзиям, самопожертвование.",
+        advice: "Прощая других, ты освобождаешь себя. Отпускай прошлое, чтобы двигаться дальше."
+      },
+      11: { 
+        title: "Провидец", 
+        essence: "Мастер-число. Ты обладаешь высокой интуицией и колоссальным потенциалом влияния. Ты — проводник идей и вдохновитель.",
+        strengths: "Сверхинтуиция, харизма, духовная сила, озарения.",
+        weaknesses: "Высокая тревожность, нервное напряжение, чувство изоляции.",
+        advice: "Заземляйся. Твоя энергия огромна, но тебе нужно учиться расслабляться и доверять потоку."
+      },
+      22: { 
+        title: "Архитектор", 
+        essence: "Мастер-число. Ты способен переводить самые грандиозные идеи в конкретные материальные проекты, которые меняют мир.",
+        strengths: "Практический гений, масштабное мышление, стойкость.",
+        weaknesses: "Страх не оправдать ожидания, перегрузка.",
+        advice: "Ты не обязан спасти весь мир. Начни с малого — построй свой идеальный мир вокруг."
+      },
+      33: { 
+        title: "Учитель", 
+        essence: "Мастер-число. Ты — источник безусловной любви и мудрости. Ты способен исцелять других и вести их к свету.",
+        strengths: "Сострадание, духовное наставничество, мудрость.",
+        weaknesses: "Жертвенность, желание спасать тех, кто не просит.",
+        advice: "Твоя главная задача — научить других любить себя, а для этого нужно показать пример."
+      }
     };
+
+    let currentResult = null;
 
     function calculateNumerology() {
       const dateInput = document.getElementById('birthdate').value;
@@ -281,40 +401,52 @@
         return;
       }
 
-      // Убираем все не-цифры (остается ГГГГММДД)
       const digits = dateInput.replace(/\D/g, '');
-      
-      // Складываем все цифры
       let sum = 0;
       for (let char of digits) {
         sum += parseInt(char);
       }
 
-      // Сводим к однозначному числу (кроме 11, 22, 33)
       let finalNumber = reduceToSingle(sum);
-
-      // Показываем результат
-      const data = numerologyData[finalNumber] || numerologyData[9]; // fallback на 9
+      const data = numerologyData[finalNumber] || numerologyData[9]; 
       
+      currentResult = finalNumber;
+
       document.getElementById('res-num').textContent = finalNumber;
       document.getElementById('res-title').textContent = data.title;
-      document.getElementById('res-desc').textContent = data.desc;
+      document.getElementById('res-essence').textContent = data.essence;
+      document.getElementById('res-strengths').textContent = data.strengths;
+      document.getElementById('res-weaknesses').textContent = data.weaknesses;
+      document.getElementById('res-advice').textContent = data.advice;
       
-      const box = document.getElementById('result-box');
-      box.style.display = 'block';
-      box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      const container = document.getElementById('result-container');
+      container.style.display = 'block';
+      
+      setTimeout(() => {
+        container.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 100);
 
-      // Вибрация в Telegram
       if (tg) tg.HapticFeedback.notificationOccurred('success');
     }
 
-    // Функция сведения к однозначному числу
     function reduceToSingle(num) {
       if (num < 10) return num;
       if (num === 11 || num === 22 || num === 33) return num;
-      
       const sum = String(num).split('').reduce((acc, d) => acc + parseInt(d), 0);
-      return reduceToSingle(sum); // Рекурсия, если вдруг получилось 19 -> 10 -> 1
+      return reduceToSingle(sum); 
+    }
+
+    function shareResult() {
+      const title = document.getElementById('res-title').textContent;
+      const text = `Моё Число Судьбы в ZODIO — ${currentResult} (${title})! Узнай и ты свой скрытый потенциал ✨`;
+      const url = 'https://mushakov98-max.github.io/zodio-miniapp/';
+      
+      if (tg) {
+        tg.switchInlineQuery(`Узнай своё Число Судьбы в ZODIO! Моё число — ${currentResult} (${title}). Открой приложение: ${url}`, ['users', 'groups']);
+      } else {
+        navigator.clipboard.writeText(`${text}\n${url}`);
+        showAlert('Ссылка скопирована в буфер обмена!');
+      }
     }
   </script>
 </body>
