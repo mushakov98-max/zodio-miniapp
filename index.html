@@ -69,29 +69,6 @@
     .screen.active { display: block; animation: slideFadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
     @keyframes slideFadeIn { from { opacity: 0; transform: translateY(20px) scale(0.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
 
-    /* --- СТИЛИ ДЛЯ ПРИВЕТСТВЕННОГО ЭКРАНА --- */
-    .welcome-hero {
-      text-align: center; padding: 40px 10px; margin-top: 20px;
-    }
-    .welcome-title {
-      font-size: 32px; font-weight: 700; color: #e6cc9f; margin-bottom: 15px;
-      text-shadow: 0 0 20px rgba(230,204,159,0.4);
-    }
-    .welcome-subtitle {
-      font-size: 14px; color: #c0c1ce; line-height: 1.6; margin-bottom: 30px;
-    }
-    .welcome-features {
-      display: flex; flex-direction: column; gap: 12px; margin-bottom: 30px;
-    }
-    .welcome-feature {
-      background: rgba(32, 38, 56, 0.7); border: 1px solid rgba(255,255,255,0.05);
-      border-radius: 12px; padding: 15px; display: flex; align-items: center; gap: 15px; text-align: left;
-    }
-    .wf-icon { font-size: 24px; }
-    .wf-text h4 { margin: 0 0 3px 0; font-size: 14px; color: #e6cc9f; }
-    .wf-text p { margin: 0; font-size: 12px; color: #aab0c0; }
-
-    /* Основной интерфейс */
     header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 34px; }
     .logo { color: #e6cc9f; font-size: 29px; font-weight: 700; letter-spacing: 5px; text-shadow: 0 0 15px rgba(230, 204, 159, 0.4); }
     .subtitle { color: #9297a9; font-size: 10px; letter-spacing: 2px; margin-top: 5px; }
@@ -271,95 +248,48 @@
 
   <main class="container">
 
-    <!-- ГЛАВНАЯ (ПРИВЕТСТВИЕ или МЕНЮ) -->
+    <!-- ГЛАВНАЯ -->
     <div id="screen-home" class="screen active">
-      
-      <!-- Экран приветствия (показывается, если нет профиля) -->
-      <div id="welcome-view" style="display: none;">
-        <div class="welcome-hero">
-          <div class="welcome-title">Добро пожаловать в ZODIO ✨</div>
-          <div class="welcome-subtitle">
-            Твой личный космос для самопознания. Мы объединили астрологию, нумерологию и ИИ, чтобы помочь тебе найти ответы на важные вопросы.
-          </div>
-          
-          <div class="welcome-features">
-            <div class="welcome-feature">
-              <div class="wf-icon">✧</div>
-              <div class="wf-text">
-                <h4>Нумерология и Матрица</h4>
-                <p>Узнай свой жизненный код и скрытые таланты.</p>
-              </div>
-            </div>
-            <div class="welcome-feature">
-              <div class="wf-icon">☾</div>
-              <div class="wf-text">
-                <h4>Астрология</h4>
-                <p>Твой знак Зодиака, стихия и талисманы.</p>
-              </div>
-            </div>
-            <div class="welcome-feature">
-              <div class="wf-icon">♡</div>
-              <div class="wf-text">
-                <h4>Совместимость</h4>
-                <p>Проверь, насколько вы подходите друг другу.</p>
-              </div>
-            </div>
-          </div>
+      <header>
+        <div>
+          <div class="logo">ZODIO</div>
+          <div class="subtitle">YOUR PERSONAL COSMOS</div>
+        </div>
+        <div class="profile-avatar" id="profile" onclick="goTo('profile')">♙</div>
+      </header>
 
-          <div style="text-align: left; margin-top: 20px;">
-            <div class="input-group">
-              <label>Твоя дата рождения</label>
-              <input type="date" id="welcome-dob">
-            </div>
-            <button class="main-button" onclick="startApp()">Начать путь</button>
+      <section class="hero">
+        <div class="eyebrow" id="eyebrow">ТВОЯ ИСТОРИЯ НАЧИНАЕТСЯ ЗДЕСЬ</div>
+        <h1>Познай себя глубже.</h1>
+        <p>Исследуй свою личность, жизненные сценарии, отношения и возможности через астрологию и нумерологию.</p>
+        <button class="main-button" onclick="goTo('numerology')">Открыть свой профиль</button>
+      </section>
+
+      <section>
+        <h2>Исследуй себя</h2>
+        <div class="grid">
+          <div class="item" onclick="goTo('numerology')">
+            <div class="symbol"><svg viewBox="0 0 24 24"><path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z"/></svg></div>
+            <h3>Нумерология</h3>
+            <p>Твой жизненный код</p>
+          </div>
+          <div class="item" onclick="goTo('astrology')">
+            <div class="symbol"><svg viewBox="0 0 24 24"><path d="M12 2C17.523 2 22 6.477 22 12C22 17.523 17.523 22 12 22C6.477 22 2 17.523 2 12C2 6.477 6.477 2 12 2ZM12 4C7.58172 4 4 7.58172 4 12C4 16.4183 7.58172 20 12 20C16.4183 20 20 16.4183 20 12C20 7.58172 16.4183 4 12 4ZM12 6C15.3137 6 18 8.68629 18 12C18 15.3137 15.3137 18 12 18C8.68629 18 6 15.3137 6 12C6 8.68629 8.68629 6 12 6Z"/></svg></div>
+            <h3>Астрология</h3>
+            <p>Твой знак и талисманы</p>
+          </div>
+          <div class="item" onclick="goTo('compatibility')">
+            <div class="symbol"><svg viewBox="0 0 24 24"><path d="M12 21.35L10.55 20.03C5.4 15.36 2 12.28 2 8.5C2 5.42 4.42 3 7.5 3C9.24 3 10.91 3.81 12 5.09C13.09 3.81 14.76 3 16.5 3C19.58 3 22 5.42 22 8.5C22 12.28 18.6 15.36 13.45 20.04L12 21.35Z"/></svg></div>
+            <h3>Совместимость</h3>
+            <p>Ты и другой человек</p>
+          </div>
+          <div class="item" onclick="goTo('ai')">
+            <div class="symbol"><svg viewBox="0 0 24 24"><path d="M12 2L15 9H22L16 13L18 20L12 16L6 20L8 13L2 9H9L12 2Z"/></svg></div>
+            <h3>Карта дня</h3>
+            <p>Совет от ИИ-астролога</p>
           </div>
         </div>
-      </div>
-
-      <!-- Основной интерфейс (показывается после ввода даты) -->
-      <div id="main-view" style="display: none;">
-        <header>
-          <div>
-            <div class="logo">ZODIO</div>
-            <div class="subtitle">YOUR PERSONAL COSMOS</div>
-          </div>
-          <div class="profile-avatar" id="profile" onclick="goTo('profile')">♙</div>
-        </header>
-
-        <section class="hero">
-          <div class="eyebrow" id="eyebrow">ТВОЯ ИСТОРИЯ НАЧИНАЕТСЯ ЗДЕСЬ</div>
-          <h1>Познай себя глубже.</h1>
-          <p>Исследуй свою личность, жизненные сценарии, отношения и возможности через астрологию и нумерологию.</p>
-          <button class="main-button" onclick="goTo('numerology')">Открыть свой профиль</button>
-        </section>
-
-        <section>
-          <h2>Исследуй себя</h2>
-          <div class="grid">
-            <div class="item" onclick="goTo('numerology')">
-              <div class="symbol"><svg viewBox="0 0 24 24"><path d="M12 2L14.5 9.5L22 12L14.5 14.5L12 22L9.5 14.5L2 12L9.5 9.5L12 2Z"/></svg></div>
-              <h3>Нумерология</h3>
-              <p>Твой жизненный код</p>
-            </div>
-            <div class="item" onclick="goTo('astrology')">
-              <div class="symbol"><svg viewBox="0 0 24 24"><path d="M12 2C17.523 2 22 6.477 22 12C22 17.523 17.523 22 12 22C6.477 22 2 17.523 2 12C2 6.477 6.477 2 12 2ZM12 4C7.58172 4 4 7.58172 4 12C4 16.4183 7.58172 20 12 20C16.4183 20 20 16.4183 20 12C20 7.58172 16.4183 4 12 4ZM12 6C15.3137 6 18 8.68629 18 12C18 15.3137 15.3137 18 12 18C8.68629 18 6 15.3137 6 12C6 8.68629 8.68629 6 12 6Z"/></svg></div>
-              <h3>Астрология</h3>
-              <p>Твой знак и талисманы</p>
-            </div>
-            <div class="item" onclick="goTo('compatibility')">
-              <div class="symbol"><svg viewBox="0 0 24 24"><path d="M12 21.35L10.55 20.03C5.4 15.36 2 12.28 2 8.5C2 5.42 4.42 3 7.5 3C9.24 3 10.91 3.81 12 5.09C13.09 3.81 14.76 3 16.5 3C19.58 3 22 5.42 22 8.5C22 12.28 18.6 15.36 13.45 20.04L12 21.35Z"/></svg></div>
-              <h3>Совместимость</h3>
-              <p>Ты и другой человек</p>
-            </div>
-            <div class="item" onclick="goTo('ai')">
-              <div class="symbol"><svg viewBox="0 0 24 24"><path d="M12 2L15 9H22L16 13L18 20L12 16L6 20L8 13L2 9H9L12 2Z"/></svg></div>
-              <h3>Карта дня</h3>
-              <p>Совет от ИИ-астролога</p>
-            </div>
-          </div>
-        </section>
-      </div>
-
+      </section>
     </div>
 
     <!-- НУМЕРОЛОГИЯ (с Матрицей) -->
@@ -546,48 +476,8 @@
     window.addEventListener('load', () => {
       setTimeout(() => {
         document.getElementById('loader-screen').classList.add('hidden');
-        checkWelcome(); // Проверяем, нужно ли показать приветствие
       }, 2000);
     });
-
-    // --- ПРИВЕТСТВИЕ ---
-    function checkWelcome() {
-      const profile = JSON.parse(localStorage.getItem('zodio_profile') || '{}');
-      const welcomeView = document.getElementById('welcome-view');
-      const mainView = document.getElementById('main-view');
-
-      if (!profile.dob) {
-        // Если нет даты рождения, показываем приветствие
-        welcomeView.style.display = 'block';
-        mainView.style.display = 'none';
-      } else {
-        // Если профиль есть, показываем меню
-        welcomeView.style.display = 'none';
-        mainView.style.display = 'block';
-      }
-    }
-
-    function startApp() {
-      const dob = document.getElementById('welcome-dob').value;
-      if (!dob) return showAlert("Пожалуйста, выберите дату рождения!");
-
-      // Сохраняем дату в профиль
-      let profile = JSON.parse(localStorage.getItem('zodio_profile') || '{}');
-      profile.dob = dob;
-      if (tg && tg.initDataUnsafe?.user?.first_name) {
-        profile.name = tg.initDataUnsafe.user.first_name;
-      }
-      if (tg && tg.initDataUnsafe?.user?.photo_url) {
-        profile.photo = tg.initDataUnsafe.user.photo_url;
-      }
-      localStorage.setItem('zodio_profile', JSON.stringify(profile));
-
-      // Переключаем экраны
-      checkWelcome();
-      loadProfile(); // Обновляем данные в профиле
-      
-      if (tg) tg.HapticFeedback.notificationOccurred('success');
-    }
 
     // --- ФОН ---
     function createStars() {
@@ -743,7 +633,6 @@
       localStorage.setItem('zodio_profile', JSON.stringify(profile));
       document.getElementById('edit-profile-form').style.display = 'none';
       loadProfile();
-      checkWelcome(); // Проверяем, не нужно ли скрыть приветствие, если дата появилась
       showAlert('Профиль успешно обновлен!');
       if (tg) tg.HapticFeedback.notificationOccurred('success');
     }
