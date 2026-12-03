@@ -137,15 +137,15 @@
       text-transform: uppercase; margin-bottom: 8px;
       display: flex; align-items: center; gap: 8px;
     }
-    .res-card p { margin: 0; font-size: 14px; line-height: 1.5; color: #c0c1ce; }
+    .res-card p { margin: 0 0 15px 0; font-size: 14px; line-height: 1.5; color: #c0c1ce; }
     
-    .share-btn {
-      margin-top: 10px; background: transparent; border: 1px solid #444354;
-      color: #f3eadb; padding: 14px; border-radius: 12px; font-size: 14px;
-      width: 100%; cursor: pointer; display: flex; justify-content: center; align-items: center; gap: 8px;
-      transition: background 0.2s;
+    .cta-btn {
+      display: block; text-align: center; text-decoration: none;
+      background: #30364a; color: #e6cc9f; border: 1px solid #444354;
+      padding: 12px; border-radius: 10px; font-size: 12px; font-weight: 600;
+      transition: background 0.2s; width: 100%;
     }
-    .share-btn:active { background: #202638; }
+    .cta-btn:active { background: #3e4762; }
 
     .percent-circle {
       width: 120px; height: 120px; border-radius: 50%;
@@ -163,7 +163,7 @@
       margin-bottom: 16px;
     }
     .card-icon { font-size: 50px; margin-bottom: 15px; }
-    .ai-text { font-size: 15px; line-height: 1.6; color: #c0c1ce; text-align: left; font-style: italic; }
+    .ai-text { font-size: 15px; line-height: 1.6; color: #c0c1ce; text-align: left; font-style: italic; margin-bottom: 20px; }
     .ai-tag { display: inline-block; background: #30364a; padding: 4px 8px; border-radius: 6px; font-size: 10px; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 1px; }
   </style>
 </head>
@@ -171,7 +171,6 @@
 <body>
   <main class="container">
 
-    <!-- ГЛАВНАЯ -->
     <div id="screen-home" class="screen active">
       <header>
         <div>
@@ -208,7 +207,7 @@
           </div>
           <div class="item" onclick="goTo('ai')">
             <div class="symbol">✦</div>
-            <h3>Спроси у Звезд</h3>
+            <h3>Карта дня</h3>
             <p>Совет от ИИ-астролога</p>
           </div>
         </div>
@@ -221,7 +220,6 @@
       </footer>
     </div>
 
-    <!-- НУМЕРОЛОГИЯ -->
     <div id="screen-numerology" class="screen">
       <button class="back-btn" onclick="goTo('home')">← Назад</button>
       <h1 style="font-size: 28px; margin-bottom: 10px;">Число Судьбы</h1>
@@ -236,19 +234,21 @@
           <div class="result-number" id="res-num">7</div>
           <div class="result-title" id="res-title">Аналитик</div>
         </div>
-        <div class="res-card"><div class="res-card-title">✨ Суть</div><p id="res-essence"></p></div>
+        <div class="res-card">
+          <div class="res-card-title">✨ Суть</div>
+          <p id="res-essence"></p>
+          <a href="#" class="cta-btn" onclick="openTelegram('Нумерология (Число Судьбы)')">Узнать полный разбор личности →</a>
+        </div>
         <div class="res-card"><div class="res-card-title">💪 Сильные стороны</div><p id="res-strengths"></p></div>
         <div class="res-card"><div class="res-card-title">🌱 Зоны роста</div><p id="res-weaknesses"></p></div>
         <div class="res-card"><div class="res-card-title">💡 Совет</div><p id="res-advice"></p></div>
-        <button class="share-btn" onclick="shareResult()"><span>📤</span> Поделиться результатом</button>
       </div>
     </div>
 
-    <!-- АСТРОЛОГИЯ (РАСШИРЕННАЯ) -->
     <div id="screen-astrology" class="screen">
       <button class="back-btn" onclick="goTo('home')">← Назад</button>
       <h1 style="font-size: 28px; margin-bottom: 10px;">Астрология</h1>
-      <p style="color: #aab0c0; font-size: 13px; line-height: 1.5; margin-bottom: 25px;">Узнай свой знак, стихию, талисманы и совместимость.</p>
+      <p style="color: #aab0c0; font-size: 13px; line-height: 1.5; margin-bottom: 25px;">Узнай свой знак, стихию и главные черты.</p>
       <div class="input-group">
         <label>Дата рождения</label>
         <input type="date" id="astro-date">
@@ -260,7 +260,11 @@
           <div class="result-title" id="astro-title">Лев</div>
           <p style="color: #aab0c0; font-size: 12px; margin-top: 5px;" id="astro-element">Стихия: Огонь</p>
         </div>
-        <div class="res-card"><div class="res-card-title">✨ Характер</div><p id="astro-desc"></p></div>
+        <div class="res-card">
+          <div class="res-card-title">✨ Характер</div>
+          <p id="astro-desc"></p>
+          <a href="#" class="cta-btn" onclick="openTelegram('Астрология (Натальная карта)')">Получить натальную карту →</a>
+        </div>
         <div class="res-card"><div class="res-card-title">💚 В любви</div><p id="astro-love"></p></div>
         <div class="res-card"><div class="res-card-title">🎯 В работе</div><p id="astro-work"></p></div>
         <div class="res-card"><div class="res-card-title">🪐 Планета-покровитель</div><p id="astro-planet"></p></div>
@@ -269,7 +273,6 @@
       </div>
     </div>
 
-    <!-- СОВМЕСТИМОСТЬ -->
     <div id="screen-compatibility" class="screen">
       <button class="back-btn" onclick="goTo('home')">← Назад</button>
       <h1 style="font-size: 28px; margin-bottom: 10px;">Совместимость</h1>
@@ -282,25 +285,28 @@
           <div class="percent-circle" id="compat-percent">85%</div>
           <div class="result-title" id="compat-title" style="font-size: 18px;">Идеальный тандем</div>
         </div>
-        <div class="res-card"><div class="res-card-title">🔥 Динамика</div><p id="compat-dynamic"></p></div>
+        <div class="res-card">
+          <div class="res-card-title">🔥 Динамика</div>
+          <p id="compat-dynamic"></p>
+          <a href="#" class="cta-btn" onclick="openTelegram('Совместимость (Анализ пары)')">Заказать глубокий анализ пары →</a>
+        </div>
         <div class="res-card"><div class="res-card-title">💚 Сильные стороны</div><p id="compat-pros"></p></div>
         <div class="res-card"><div class="res-card-title">⚠️ Зоны риска</div><p id="compat-cons"></p></div>
         <div class="res-card"><div class="res-card-title">💡 Совет</div><p id="compat-advice"></p></div>
       </div>
     </div>
 
-    <!-- ИИ-АСТРОЛОГ -->
     <div id="screen-ai" class="screen">
       <button class="back-btn" onclick="goTo('home')">← Назад</button>
-      <h1 style="font-size: 28px; margin-bottom: 10px;">Спроси у Звезд</h1>
-      <p style="color: #aab0c0; font-size: 13px; line-height: 1.5; margin-bottom: 25px;">Наш ИИ-астролог проанализирует вашу дату рождения и ответит на вопрос.</p>
+      <h1 style="font-size: 28px; margin-bottom: 10px;">Карта дня</h1>
+      <p style="color: #aab0c0; font-size: 13px; line-height: 1.5; margin-bottom: 25px;">Выберите дату и сферу жизни, чтобы получить прогноз.</p>
       
       <div class="input-group">
-        <label>1. Ваша дата рождения</label>
+        <label>Ваша дата рождения</label>
         <input type="date" id="ai-date">
       </div>
       <div class="input-group">
-        <label>2. Что вас волнует?</label>
+        <label>Что вас волнует?</label>
         <select id="ai-topic">
           <option value="love">❤️ Любовь и отношения</option>
           <option value="career">💼 Карьера и деньги</option>
@@ -308,13 +314,14 @@
         </select>
       </div>
 
-      <button class="main-button" onclick="askAI()" style="margin-top: 10px;">✨ Получить совет</button>
+      <button class="main-button" onclick="askAI()" style="margin-top: 10px;">✨ Получить прогноз</button>
 
       <div id="ai-result">
         <div class="card-box">
           <div class="ai-tag">Ответ ИИ-астролога</div>
           <div class="card-icon" id="ai-icon">🔮</div>
           <p class="ai-text" id="ai-text"></p>
+          <a href="#" class="cta-btn" onclick="openTelegram('Прогноз на день')">Узнать полный прогноз на неделю →</a>
         </div>
       </div>
     </div>
@@ -322,6 +329,9 @@
   </main>
 
   <script>
+    // ВАШ ЮЗЕРНЕЙМ В TELEGRAM
+    const YOUR_TELEGRAM = 'asrtologsergey'; 
+
     const tg = window.Telegram?.WebApp;
     
     if (tg) {
@@ -357,6 +367,18 @@
         else tg.BackButton.show();
       }
       window.scrollTo(0, 0);
+    }
+
+    // ФУНКЦИЯ ДЛЯ ОТКРЫТИЯ ЛИЧКИ В TELEGRAM
+    function openTelegram(context) {
+      const message = encodeURIComponent(`Привет! Я в приложении ZODIO. Хочу заказать полный разбор: ${context}.`);
+      const url = `https://t.me/${YOUR_TELEGRAM}?text=${message}`;
+      
+      if (tg) {
+        tg.openTelegramLink(url);
+      } else {
+        window.open(url, '_blank');
+      }
     }
 
     function reduceToSingle(num) {
@@ -440,7 +462,7 @@
       if (tg) tg.HapticFeedback.notificationOccurred('success');
     }
 
-    // РАСШИРЕННАЯ АСТРОЛОГИЯ
+    // АСТРОЛОГИЯ
     const zodiacSigns = [
       { name: "Козерог", symbol: "♑", element: "Земля", planet: "Сатурн", talisman: "Гранат, оникс. Счастливые числа: 3, 7, 8.", end: [1, 19], desc: "Целеустремленный и практичный. Ты знаешь, чего хочешь.", love: "Серьезен. Если полюбит — навсегда.", work: "Трудоголик. Отличный стратег.", compat: "Идеально: Телец, Дева. Сложно: Овен, Весы." },
       { name: "Водолей", symbol: "♒", element: "Воздух", planet: "Уран", talisman: "Аквамарин, аметист. Счастливые числа: 4, 8, 11.", end: [2, 18], desc: "Независимый и оригинальный. Мыслишь нестандартно.", love: "Ищет друга. Не терпит ограничений.", work: "Генератор идей. Любит свободу.", compat: "Идеально: Близнецы, Весы. Сложно: Телец, Скорпион." },
@@ -503,7 +525,7 @@
     const aiAdvices = {
       love: [
         "Звезды говорят, что сейчас ваше сердце открыто. Не бойтесь проявлять инициативу, но помните о своих границах. Венера благоволит искренним разговорам.",
-        "Возможен период неопределенности в отношениях. Ваша стихия подсказывает: не торопите события. Дайте ситуации время раскрыться естественным образом.",
+        "Возможен период неопределенности в отношениях. Ваша стихия подсказывает: не торопите события. Дайте ситуации раскрыться естественным образом.",
         "Это отличное время для укрепления связей. Планеты советуют устроить романтический вечер или просто уделить время близкому человеку без телефонов.",
         "Ваша притягательность сейчас на пике. Однако астрологи предупреждают: не путайте страсть с настоящей близостью. Присмотритесь к деталям."
       ],
@@ -538,27 +560,6 @@
       document.getElementById('ai-result').style.display = 'block';
       setTimeout(() => document.getElementById('ai-result').scrollIntoView({ behavior: 'smooth', block: 'start' }), 100);
       if (tg) tg.HapticFeedback.impactOccurred('medium');
-    }
-
-    function shareResult() {
-      const title = document.getElementById('res-title').textContent;
-      const text = `Моё Число Судьбы в ZODIO — ${currentResult} (${title})!\nУзнай и ты свой скрытый потенциал ✨\nhttps://mushakov98-max.github.io/zodio-miniapp/`;
-      const textArea = document.createElement("textarea");
-      textArea.value = text;
-      textArea.style.position = "fixed"; textArea.style.left = "-999999px";
-      document.body.appendChild(textArea);
-      textArea.focus(); textArea.select();
-      try {
-        const successful = document.execCommand('copy');
-        document.body.removeChild(textArea);
-        if (successful) {
-          if (tg) tg.showAlert('Результат скопирован! 📋');
-          else alert('Результат скопирован!');
-        } else throw new Error('Copy failed');
-      } catch (err) {
-        document.body.removeChild(textArea);
-        if (tg) tg.showAlert('Не удалось скопировать.');
-      }
     }
   </script>
 </body>
