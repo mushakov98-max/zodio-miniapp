@@ -109,7 +109,7 @@
     }
     .input-group input:focus { border-color: #d9c29c; }
 
-    #result-container, #compat-result { display: none; margin-top: 30px; }
+    #result-container, #compat-result, #astro-result, #ai-result { display: none; margin-top: 30px; }
     
     .res-header {
       text-align: center; padding: 30px 20px;
@@ -136,11 +136,8 @@
     .res-card:nth-child(3) { animation-delay: 0.2s; }
     .res-card:nth-child(4) { animation-delay: 0.3s; }
     .res-card:nth-child(5) { animation-delay: 0.4s; }
-    .res-card:nth-child(6) { animation-delay: 0.5s; }
 
-    @keyframes slideUp {
-      to { opacity: 1; transform: translateY(0); }
-    }
+    @keyframes slideUp { to { opacity: 1; transform: translateY(0); } }
 
     .res-card-title {
       font-size: 12px; color: #d8bd91; letter-spacing: 1px;
@@ -157,13 +154,24 @@
     }
     .share-btn:active { background: #202638; }
 
-    /* Стили для совместимости */
     .percent-circle {
       width: 120px; height: 120px; border-radius: 50%;
       border: 4px solid #e6cc9f; display: flex; justify-content: center; align-items: center;
       margin: 0 auto 15px; font-size: 32px; font-weight: 700; color: #e6cc9f;
       box-shadow: 0 0 20px rgba(230, 204, 159, 0.2);
     }
+
+    /* Стили для Астрологии */
+    .zodiac-symbol { font-size: 70px; margin-bottom: 5px; }
+    
+    /* Стили для ИИ-карты */
+    .card-box {
+      text-align: center; padding: 30px 20px;
+      background: linear-gradient(145deg, #202638, #161a27);
+      border: 1px solid #34384a; border-radius: 20px;
+      margin-bottom: 16px;
+    }
+    .card-icon { font-size: 50px; margin-bottom: 15px; }
   </style>
 </head>
 
@@ -197,20 +205,20 @@
             <h3>Нумерология</h3>
             <p>Твой жизненный код</p>
           </div>
-          <div class="item" onclick="showAlert('Астрология скоро появится ✨')">
+          <div class="item" onclick="goTo('astrology')">
             <div class="symbol">☾</div>
             <h3>Астрология</h3>
-            <p>Твоя натальная карта</p>
+            <p>Твой знак Зодиака</p>
           </div>
           <div class="item" onclick="goTo('compatibility')">
             <div class="symbol">♡</div>
             <h3>Совместимость</h3>
             <p>Ты и другой человек</p>
           </div>
-          <div class="item" onclick="showAlert('ИИ-консультант скоро появится ✨')">
+          <div class="item" onclick="goTo('ai')">
             <div class="symbol">✦</div>
-            <h3>ИИ-консультант</h3>
-            <p>Ответы на твои вопросы</p>
+            <h3>Карта дня</h3>
+            <p>Совет от Вселенной</p>
           </div>
         </div>
       </section>
@@ -228,7 +236,7 @@
       
       <h1 style="font-size: 28px; margin-bottom: 10px;">Число Судьбы</h1>
       <p style="color: #aab0c0; font-size: 13px; line-height: 1.5; margin-bottom: 25px;">
-        Введи свою дату рождения, чтобы узнать свой главный жизненный код и скрытый потенциал.
+        Введи свою дату рождения, чтобы узнать свой главный жизненный код.
       </p>
 
       <div class="input-group">
@@ -244,22 +252,10 @@
           <div class="result-title" id="res-title">Аналитик</div>
         </div>
 
-        <div class="res-card">
-          <div class="res-card-title">✨ Суть</div>
-          <p id="res-essence">Текст</p>
-        </div>
-        <div class="res-card">
-          <div class="res-card-title">💪 Сильные стороны</div>
-          <p id="res-strengths">Текст</p>
-        </div>
-        <div class="res-card">
-          <div class="res-card-title">🌱 Зоны роста</div>
-          <p id="res-weaknesses">Текст</p>
-        </div>
-        <div class="res-card">
-          <div class="res-card-title">💡 Совет</div>
-          <p id="res-advice">Текст</p>
-        </div>
+        <div class="res-card"><div class="res-card-title">✨ Суть</div><p id="res-essence">Текст</p></div>
+        <div class="res-card"><div class="res-card-title">💪 Сильные стороны</div><p id="res-strengths">Текст</p></div>
+        <div class="res-card"><div class="res-card-title">🌱 Зоны роста</div><p id="res-weaknesses">Текст</p></div>
+        <div class="res-card"><div class="res-card-title">💡 Совет</div><p id="res-advice">Текст</p></div>
 
         <button class="share-btn" onclick="shareResult()">
           <span>📤</span> Поделиться результатом
@@ -267,7 +263,36 @@
       </div>
     </div>
 
-    <!-- ЭКРАН 3: СОВМЕСТИМОСТЬ -->
+    <!-- ЭКРАН 3: АСТРОЛОГИЯ -->
+    <div id="screen-astrology" class="screen">
+      <button class="back-btn" onclick="goTo('home')">← Назад</button>
+      
+      <h1 style="font-size: 28px; margin-bottom: 10px;">Астрология</h1>
+      <p style="color: #aab0c0; font-size: 13px; line-height: 1.5; margin-bottom: 25px;">
+        Узнай свой знак Зодиака, стихию и главные черты характера.
+      </p>
+
+      <div class="input-group">
+        <label>Дата рождения</label>
+        <input type="date" id="astro-date">
+      </div>
+
+      <button class="main-button" onclick="calculateAstrology()">Узнать знак</button>
+
+      <div id="astro-result">
+        <div class="res-header">
+          <div class="zodiac-symbol" id="astro-symbol">♌</div>
+          <div class="result-title" id="astro-title">Лев</div>
+          <p style="color: #aab0c0; font-size: 12px; margin-top: 5px;" id="astro-element">Стихия: Огонь</p>
+        </div>
+
+        <div class="res-card"><div class="res-card-title">✨ Характер</div><p id="astro-desc">Текст</p></div>
+        <div class="res-card"><div class="res-card-title">💚 В любви</div><p id="astro-love">Текст</p></div>
+        <div class="res-card"><div class="res-card-title">🎯 В работе</div><p id="astro-work">Текст</p></div>
+      </div>
+    </div>
+
+    <!-- ЭКРАН 4: СОВМЕСТИМОСТЬ -->
     <div id="screen-compatibility" class="screen">
       <button class="back-btn" onclick="goTo('home')">← Назад</button>
       
@@ -292,23 +317,33 @@
           <div class="percent-circle" id="compat-percent">85%</div>
           <div class="result-title" id="compat-title" style="font-size: 18px;">Идеальный тандем</div>
         </div>
+        <div class="res-card"><div class="res-card-title">🔥 Динамика</div><p id="compat-dynamic">Текст</p></div>
+        <div class="res-card"><div class="res-card-title">💚 Сильные стороны</div><p id="compat-pros">Текст</p></div>
+        <div class="res-card"><div class="res-card-title">⚠️ Зоны риска</div><p id="compat-cons">Текст</p></div>
+        <div class="res-card"><div class="res-card-title">💡 Совет</div><p id="compat-advice">Текст</p></div>
+      </div>
+    </div>
 
-        <div class="res-card">
-          <div class="res-card-title">🔥 Динамика</div>
-          <p id="compat-dynamic">Текст</p>
+    <!-- ЭКРАН 5: КАРТА ДНЯ -->
+    <div id="screen-ai" class="screen">
+      <button class="back-btn" onclick="goTo('home')">← Назад</button>
+      
+      <h1 style="font-size: 28px; margin-bottom: 10px;">Карта дня</h1>
+      <p style="color: #aab0c0; font-size: 13px; line-height: 1.5; margin-bottom: 25px;">
+        Сделай глубокий вдох, задай мысленно вопрос и нажми кнопку. Вселенная даст совет на сегодня.
+      </p>
+
+      <button class="main-button" onclick="drawCard()" style="padding: 20px; font-size: 16px;">
+        ✨ Вытянуть карту
+      </button>
+
+      <div id="ai-result">
+        <div class="card-box">
+          <div class="card-icon" id="card-icon">🌟</div>
+          <div class="result-title" id="card-title" style="margin-bottom: 15px;">Новая надежда</div>
+          <p id="card-desc" style="color: #c0c1ce; font-size: 14px; line-height: 1.6; margin: 0;"></p>
         </div>
-        <div class="res-card">
-          <div class="res-card-title">💚 Сильные стороны</div>
-          <p id="compat-pros">Текст</p>
-        </div>
-        <div class="res-card">
-          <div class="res-card-title">⚠️ Зоны риска</div>
-          <p id="compat-cons">Текст</p>
-        </div>
-        <div class="res-card">
-          <div class="res-card-title">💡 Совет</div>
-          <p id="compat-advice">Текст</p>
-        </div>
+        <button class="share-btn" onclick="goTo('home')">На главную</button>
       </div>
     </div>
 
@@ -353,32 +388,17 @@
       window.scrollTo(0, 0);
     }
 
-    // === БАЗА ЗНАНИЙ ДЛЯ ЛИЧНОСТИ ===
+    // === 1. НУМЕРОЛОГИЯ ===
     const numerologyData = {
-      1: { title: "Лидер", essence: "Ты — первопроходец. Твоя энергия направлена на действие, независимость и достижение целей. Ты не любишь ждать и предпочитаешь брать инициативу в свои руки.", strengths: "Решительность, смелость, харизма, умение вести за собой и брать ответственность.", weaknesses: "Эгоцентризм, упрямство, нетерпимость к чужим ошибкам.", advice: "Учись слушать других. Настоящий лидер не тот, кто давит авторитетом, а тот, кто вдохновляет." },
-      2: { title: "Дипломат", essence: "Ты — мастер отношений. Твоя жизнь строится на партнерстве, гармонии и умении находить общий язык с людьми. Ты чувствуешь эмоции окружающих.", strengths: "Эмпатия, тактичность, умение сглаживать конфликты, верность.", weaknesses: "Нерешительность, зависимость от чужого мнения, обидчивость.", advice: "Не бойся отстаивать свои границы. Умение говорить 'нет' сохраняет твою энергию." },
-      3: { title: "Творец", essence: "Ты — муза и генератор идей. Твоя жизнь — это самовыражение. Ты приносишь радость, легкость и вдохновение в любой коллектив.", strengths: "Креативность, оптимизм, коммуникабельность, артистизм.", weaknesses: "Поверхностность, разбрасывание энергией, склонность к драме.", advice: "Найди дисциплину в своем творчестве. Идея без реализации — просто мечта." },
-      4: { title: "Строитель", essence: "Ты — фундамент этого мира. Ты ценишь порядок, стабильность и труд. Ты из тех, кто превращает хаос в систему и доводит начатое до конца.", strengths: "Ответственность, трудолюбие, надежность, практичность.", weaknesses: "Консерватизм, упертость, страх перемен.", advice: "Иногда позволь себе отпустить контроль. Жизнь не всегда идет по плану, и это нормально." },
-      5: { title: "Искатель", essence: "Ты — дух свободы. Тебя манит все новое, неизведанное и динамичное. Ты быстро адаптируешься и не терпишь рутины и ограничений.", strengths: "Любознательность, гибкость, страсть к приключениям, быстрый ум.", weaknesses: "Импульсивность, непоседливость, страх обязательств.", advice: "Свобода — это не отсутствие обязательств, а умение выбирать то, чему ты верен." },
-      6: { title: "Хранитель", essence: "Ты — сердце мира. Твоя миссия — заботиться, создавать уют и нести красоту. Ты чувствуешь ответственность за близких и ценишь семью.", strengths: "Забота, гармония, верность, эстетический вкус.", weaknesses: "Жертвенность, гиперопека, перфекционизм.", advice: "Сначала позаботься о себе, затем о других. Пустой сосуд не может наполнить другой." },
-      7: { title: "Аналитик", essence: "Ты — философ и исследователь. Тебе важно докопаться до истины, понять смысл вещей. Ты часто ищешь уединения для размышлений.", strengths: "Глубокий ум, интуиция, аналитика, самодостаточность.", weaknesses: "Отстраненность, недоверие, склонность к одиночеству.", advice: "Доверяй не только логике, но и чувствам. Не позволяй уму мешать сердцу." },
-      8: { title: "Магнат", essence: "Ты рожден управлять ресурсами и людьми. Твоя арена — финансы, бизнес и власть. Ты обладаешь внутренним стержнем и силой воли.", strengths: "Амбициозность, лидерство, стратегическое мышление, выносливость.", weaknesses: "Трудоголизм, меркантильность, авторитарность.", advice: "Истинное богатство — не в деньгах, а в балансе. Не забывай отдыхать и любить." },
-      9: { title: "Мудрец", essence: "Ты — душа мира. Ты смотришь на вещи глобально, обладаешь состраданием и хочешь сделать мир лучше. Твоя жизнь полна завершений и трансформаций.", strengths: "Идеализм, щедрость, терпимость, мудрость.", weaknesses: "Разочарование в людях, склонность к иллюзиям, самопожертвование.", advice: "Прощая других, ты освобождаешь себя. Отпускай прошлое, чтобы двигаться дальше." },
-      11: { title: "Провидец", essence: "Мастер-число. Ты обладаешь высокой интуицией и колоссальным потенциалом влияния. Ты — проводник идей и вдохновитель.", strengths: "Сверхинтуиция, харизма, духовная сила, озарения.", weaknesses: "Высокая тревожность, нервное напряжение, чувство изоляции.", advice: "Заземляйся. Твоя энергия огромна, но тебе нужно учиться расслабляться и доверять потоку." },
-      22: { title: "Архитектор", essence: "Мастер-число. Ты способен переводить самые грандиозные идеи в конкретные материальные проекты, которые меняют мир.", strengths: "Практический гений, масштабное мышление, стойкость.", weaknesses: "Страх не оправдать ожидания, перегрузка.", advice: "Ты не обязан спасти весь мир. Начни с малого — построй свой идеальный мир вокруг." },
-      33: { title: "Учитель", essence: "Мастер-число. Ты — источник безусловной любви и мудрости. Ты способен исцелять других и вести их к свету.", strengths: "Сострадание, духовное наставничество, мудрость.", weaknesses: "Жертвенность, желание спасать тех, кто не просит.", advice: "Твоя главная задача — научить других любить себя, а для этого нужно показать пример." }
-    };
-
-    // === БАЗА ЗНАНИЙ ДЛЯ СОВМЕСТИМОСТИ ===
-    const compatData = {
-      1: { title: "Творческий союз", percent: "92%", dynamic: "Вы оба — яркие личности, которые умеют вдохновлять друг друга на новые свершения. Скучно вам точно не будет.", pros: "Много смеха, общих идей, спонтанных приключений и легкого отношения к жизни.", cons: "Можете соревноваться за внимание или забывать о бытовых вещах.", advice: "Учитесь делить обязанности и иногда спускайтесь с небес на землю." },
-      2: { title: "Глубокая связь", percent: "88%", dynamic: "Вы — два эмпатичных человека, которые чувствуют друг друга без слов. Ваш союз строится на доверии и поддержке.", pros: "Вы всегда готовы выслушать, понять и поддержать в трудную минуту.", cons: "Склонность к излишним переживаниям, обидчивости или замалчиванию проблем.", advice: "Говорите о том, что вас беспокоит, прямо, а не ждите, пока партнер догадается сам." },
-      3: { title: "Пламенный союз", percent: "80%", dynamic: "Между вами есть мощная химия и страсть. Вы отлично проводите время вместе, но иногда ваши интересы могут сталкиваться.", pros: "Яркие эмоции, приключения, общие цели и желание расти.", cons: "Борьба за лидерство, вспышки гнева, нежелание уступать.", advice: "Помните, что вы — команда, а не соперники. Учитесь договариваться." },
-      4: { title: "Стабильный тандем", percent: "95%", dynamic: "Вы — воплощение надежности и уюта. Ваш союз строится на общих ценностях, быте и стремлении к стабильности.", pros: "Верность, забота, умение создавать комфортную атмосферу.", cons: "Может стать скучновато, если вы не будете добавлять в жизнь немного романтики.", advice: "Не забывайте делать друг другу приятные сюрпризы и разнообразить досуг." },
-      5: { title: "Родственные души", percent: "85%", dynamic: "Вы — мастера общения. Вам легко друг с другом, вы можете часами разговаривать и делиться переживаниями.", pros: "Взаимопонимание, легкость, умение поддержать в любой ситуации.", cons: "Можете застрять в 'зоне комфорта' и избегать обсуждения серьезных проблем.", advice: "Используйте вашу связь, чтобы вместе расти и решать сложные задачи." },
-      6: { title: "Семейный очаг", percent: "90%", dynamic: "Вы — идеальная пара для создания семьи. Ваши отношения полны заботы, тепла и желания строить общее будущее.", pros: "Ответственность, любовь, умение создавать домашний уют.", cons: "Риск взвалить на себя слишком много обязательств и забыть о своих желаниях.", advice: "Не забывайте о личном пространстве и романтике вдвоем." },
-      7: { title: "Духовный союз", percent: "82%", dynamic: "Вы связаны на глубоком, ментальном уровне. Вам интересно вместе познавать мир, философствовать и искать смыслы.", pros: "Единство взглядов, интеллектуальная близость, свобода.", cons: "Можете казаться окружающим холодными или отстраненными.", advice: "Периодически спускайтесь на землю — обнимайтесь и говорите о простых, бытовых вещах." },
-      8: { title: "Испытание", percent: "75%", dynamic: "Это союз, который требует работы, но способен дать огромный рост. Вы можете учить друг друга терпению и компромиссам.", pros: "Сильные эмоции, глубокая привязанность, возможность для личностного роста.", cons: "Непонимание, разные темпы, возможные конфликты на почве быта.", advice: "Принимайте партнера таким, какой он есть. Учитесь слушать без осуждения." }
+      1: { title: "Лидер", essence: "Ты — первопроходец. Твоя энергия направлена на действие, независимость и достижение целей.", strengths: "Решительность, смелость, харизма.", weaknesses: "Эгоцентризм, упрямство.", advice: "Учись слушать других." },
+      2: { title: "Дипломат", essence: "Ты — мастер отношений. Твоя жизнь строится на партнерстве и гармонии.", strengths: "Эмпатия, тактичность, верность.", weaknesses: "Нерешительность, обидчивость.", advice: "Не бойся отстаивать свои границы." },
+      3: { title: "Творец", essence: "Ты — муза и генератор идей. Твоя жизнь — это самовыражение.", strengths: "Креативность, оптимизм, артистизм.", weaknesses: "Поверхностность, разбрасывание энергией.", advice: "Найди дисциплину в творчестве." },
+      4: { title: "Строитель", essence: "Ты ценишь порядок, стабильность и труд. Ты превращаешь хаос в систему.", strengths: "Ответственность, трудолюбие, надежность.", weaknesses: "Консерватизм, страх перемен.", advice: "Иногда отпускай контроль." },
+      5: { title: "Искатель", essence: "Тебя манит все новое, неизведанное и динамичное.", strengths: "Любознательность, гибкость, быстрый ум.", weaknesses: "Импульсивность, страх обязательств.", advice: "Свобода — это умение выбирать, чему ты верен." },
+      6: { title: "Хранитель", essence: "Твоя миссия — заботиться, создавать уют и нести красоту.", strengths: "Забота, гармония, верность.", weaknesses: "Жертвенность, гиперопека.", advice: "Сначала позаботься о себе." },
+      7: { title: "Аналитик", essence: "Ты — философ. Тебе важно докопаться до истины и понять смысл вещей.", strengths: "Глубокий ум, интуиция, аналитика.", weaknesses: "Отстраненность, недоверие.", advice: "Доверяй не только логике, но и чувствам." },
+      8: { title: "Магнат", essence: "Ты рожден управлять ресурсами и людьми. Твоя арена — финансы и власть.", strengths: "Амбициозность, лидерство, выносливость.", weaknesses: "Трудоголизм, авторитарность.", advice: "Истинное богатство — в балансе." },
+      9: { title: "Мудрец", essence: "Ты смотришь на вещи глобально, обладаешь состраданием.", strengths: "Идеализм, щедрость, мудрость.", weaknesses: "Склонность к иллюзиям.", advice: "Отпускай прошлое." }
     };
 
     let currentResult = null;
@@ -386,11 +406,8 @@
     function calculateNumerology() {
       const dateInput = document.getElementById('birthdate').value;
       if (!dateInput) return showAlert("Выберите дату рождения!");
-
       const digits = dateInput.replace(/\D/g, '');
-      let sum = 0;
-      for (let char of digits) sum += parseInt(char);
-      
+      let sum = 0; for (let char of digits) sum += parseInt(char);
       let finalNumber = reduceToSingle(sum);
       const data = numerologyData[finalNumber] || numerologyData[9]; 
       currentResult = finalNumber;
@@ -407,29 +424,32 @@
       if (tg) tg.HapticFeedback.notificationOccurred('success');
     }
 
+    // === 2. СОВМЕСТИМОСТЬ ===
+    const compatData = {
+      1: { title: "Творческий союз", percent: "92%", dynamic: "Вам точно не будет скучно. Вы вдохновляете друг друга.", pros: "Много смеха, общих идей и приключений.", cons: "Соревнование за внимание.", advice: "Учитесь делить обязанности." },
+      2: { title: "Глубокая связь", percent: "88%", dynamic: "Вы чувствуете друг друга без слов. Союз на доверии.", pros: "Поддержка в трудную минуту.", cons: "Излишние переживания.", advice: "Говорите о том, что беспокоит, прямо." },
+      3: { title: "Пламенный союз", percent: "80%", dynamic: "Мощная химия и страсть.", pros: "Яркие эмоции и желание расти.", cons: "Борьба за лидерство.", advice: "Вы команда, а не соперники." },
+      4: { title: "Стабильный тандем", percent: "95%", dynamic: "Воплощение надежности и уюта.", pros: "Верность и комфортная атмосфера.", cons: "Может стать скучно.", advice: "Добавляйте романтику." },
+      5: { title: "Родственные души", percent: "85%", dynamic: "Вам легко друг с другом, вы можете часами общаться.", pros: "Взаимопонимание и легкость.", cons: "Избегание серьезных проблем.", advice: "Вместе решайте сложные задачи." },
+      6: { title: "Семейный очаг", percent: "90%", dynamic: "Идеальная пара для создания семьи.", pros: "Ответственность и любовь.", cons: "Забываете о своих желаниях.", advice: "Не забывайте о личном пространстве." },
+      7: { title: "Духовный союз", percent: "82%", dynamic: "Связаны на ментальном уровне.", pros: "Единство взглядов и свобода.", cons: "Холодность для окружающих.", advice: "Обнимайтесь чаще." },
+      8: { title: "Испытание", percent: "75%", dynamic: "Союз требует работы, но дает рост.", pros: "Возможность для роста.", cons: "Разные темпы и конфликты.", advice: "Принимайте партнера таким, какой он есть." }
+    };
+
     function calculateCompatibility() {
       const d1 = document.getElementById('date1').value;
       const d2 = document.getElementById('date2').value;
-      
-      if (!d1 || !d2) return showAlert("Введите обе даты рождения!");
-
-      const getNum = (dateStr) => {
-        const digits = dateStr.replace(/\D/g, '');
-        let sum = 0;
-        for (let char of digits) sum += parseInt(char);
+      if (!d1 || !d2) return showAlert("Введите обе даты!");
+      const getNum = (str) => {
+        const digits = str.replace(/\D/g, '');
+        let sum = 0; for (let c of digits) sum += parseInt(c);
         return reduceToSingle(sum);
       };
-
-      const num1 = getNum(d1);
-      const num2 = getNum(d2);
-      
-      // Вычисляем разницу для выбора типа отношений (от 1 до 8)
-      let diff = Math.abs(num1 - num2);
-      if (diff === 0) diff = 8; // Если числа одинаковые, берем последний тип
+      let diff = Math.abs(getNum(d1) - getNum(d2));
+      if (diff === 0) diff = 8;
       if (diff > 8) diff = 1;
       
       const data = compatData[diff];
-
       document.getElementById('compat-percent').textContent = data.percent;
       document.getElementById('compat-title').textContent = data.title;
       document.getElementById('compat-dynamic').textContent = data.dynamic;
@@ -449,29 +469,16 @@
       return reduceToSingle(sum); 
     }
 
-    function shareResult() {
-      const title = document.getElementById('res-title').textContent;
-      const text = `Моё Число Судьбы в ZODIO — ${currentResult} (${title})!\nУзнай и ты свой скрытый потенциал ✨\nhttps://mushakov98-max.github.io/zodio-miniapp/`;
-
-      const textArea = document.createElement("textarea");
-      textArea.value = text;
-      textArea.style.position = "fixed";
-      textArea.style.left = "-999999px";
-      document.body.appendChild(textArea);
-      textArea.focus(); textArea.select();
-      
-      try {
-        const successful = document.execCommand('copy');
-        document.body.removeChild(textArea);
-        if (successful) {
-          if (tg) tg.showAlert('Результат скопирован! 📋');
-          else alert('Результат скопирован!');
-        } else throw new Error('Copy failed');
-      } catch (err) {
-        document.body.removeChild(textArea);
-        if (tg) tg.showAlert('Не удалось скопировать.');
-      }
-    }
-  </script>
-</body>
-</html>
+    // === 3. АСТРОЛОГИЯ ===
+    const zodiacSigns = [
+      { name: "Козерог", symbol: "♑", element: "Земля", end: [1, 19], desc: "Целеустремленный, дисциплинированный и практичный. Ты знаешь, чего хочешь, и идёшь к этому.", love: "Серьезен в отношениях. Долго присматривается, но если полюбит — навсегда.", work: "Трудоголик. Отличный стратег и управленец." },
+      { name: "Водолей", symbol: "♒", element: "Воздух", end: [2, 18], desc: "Независимый, оригинальный и дружелюбный. Ты мыслишь нестандартно и ценишь свободу.", love: "Ищет друга и единомышленника. Не терпит ограничений.", work: "Генератор идей. Отлично работает в команде инноваторов." },
+      { name: "Рыбы", symbol: "♓", element: "Вода", end: [3, 20], desc: "Чувствительный, творческий и интуитивный. Ты живешь эмоциями и умеешь сострадать.", love: "Романтичен и самоотвержен. Растворяется в партнере.", work: "Творческие профессии, где нужна интуиция и эмпатия." },
+      { name: "Овен", symbol: "♈", element: "Огонь", end: [4, 19], desc: "Энергичный, смелый и инициативный. Ты первопроходец, который не боится рисковать.", love: "Страстный и прямой. Завоевывает объект своей любви.", work: "Лидер, предприниматель. Идеально там, где нужна скорость." },
+      { name: "Телец", symbol: "♉", element: "Земля", end: [5, 20], desc: "Надежный, терпеливый и любящий комфорт. Ты ценишь стабильность и материальные блага.", love: "Верный и заботливый. Проявляет любовь через заботу и подарки.", work: "Упорный и методичный. Отлично справляется с финансами." },
+      { name: "Близнецы", symbol: "♊", element: "Воздух", end: [6, 20], desc: "Общительный, любознательный и адаптивный. Ты быстро схватываешь информацию.", love: "Флиртует, любит разнообразие и умные разговоры.", work: "Журналистика, маркетинг, продажи — везде, где нужно говорить." },
+      { name: "Рак", symbol: "♋", element: "Вода", end: [7, 22], desc: "Заботливый, эмоциональный и домашний. Ты очень ценишь семью и близких.", love: "Ищет безопасность и уют. Очень привязан к партнеру.", work: "Психология, педагогика, HR. Умеет создавать уют в коллективе." },
+      { name: "Лев", symbol: "♌", element: "Огонь", end: [8, 22], desc: "Уверенный, харизматичный и щедрый. Ты любишь быть в центре внимания и вести за собой.", love: "Романтик. Требует восхищения и дарит много тепла.", work: "Лидер, актер, руководитель. Прирожденный начальник." },
+      { name: "Дева", symbol: "♍", element: "Земля", end: [9, 22], desc: "Аналитичный, пунктуальный и практичный. Ты замечаешь мелочи и любишь порядок.", love: "Скромна и требовательна. Выражает любовь через помощь.", work: "Аналитик, бухгалтер, врач. Идеальный исполнитель." },
+      { name: "Весы", symbol: "♎", element: "Воздух", end: [10, 22], desc: "Дипломатичный, эстетичный и справедливый. Ты ценишь гармонию и отношения.", love: "Романтичны, ищут идеал. Не любят конфликты.", work: "Дизайн, юриспруденция, HR. Умеет договариваться." },
+      { name: "Скорпион", symbol: "♏", element: "Вода", end: [11, 21], desc
