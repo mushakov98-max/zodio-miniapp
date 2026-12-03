@@ -42,24 +42,15 @@
     .subtitle { color: #9297a9; font-size: 10px; letter-spacing: 2px; margin-top: 5px; }
 
     .profile {
-      border: 1px solid #444354;
-      border-radius: 50%;
-      width: 43px;
-      height: 43px;
-      display: grid;
-      place-items: center;
-      color: #e6cc9f;
-      font-size: 19px;
-      overflow: hidden;
+      border: 1px solid #444354; border-radius: 50%;
+      width: 43px; height: 43px; display: grid; place-items: center;
+      color: #e6cc9f; font-size: 19px; overflow: hidden;
     }
     .profile img { width: 100%; height: 100%; object-fit: cover; }
 
     .hero {
-      position: relative;
-      overflow: hidden;
-      padding: 34px 24px;
-      border: 1px solid #34384a;
-      border-radius: 22px;
+      position: relative; overflow: hidden; padding: 34px 24px;
+      border: 1px solid #34384a; border-radius: 22px;
       background: radial-gradient(ellipse at 85% 10%, #44405a 0%, transparent 50%),
                   linear-gradient(145deg, #24283b, #171b2a 65%, #292538);
       margin-bottom: 32px;
@@ -102,12 +93,13 @@
     
     .input-group { margin-bottom: 15px; }
     .input-group label { display: block; font-size: 12px; color: #9297a9; margin-bottom: 8px; }
-    .input-group input {
+    .input-group input, .input-group select {
       width: 100%; padding: 14px; border-radius: 12px;
       background: #202638; border: 1px solid #444354;
       color: #f3eadb; font-size: 16px; outline: none;
+      appearance: none;
     }
-    .input-group input:focus { border-color: #d9c29c; }
+    .input-group input:focus, .input-group select:focus { border-color: #d9c29c; }
 
     #result-container, #compat-result, #astro-result, #ai-result { display: none; margin-top: 30px; }
     
@@ -136,6 +128,7 @@
     .res-card:nth-child(3) { animation-delay: 0.2s; }
     .res-card:nth-child(4) { animation-delay: 0.3s; }
     .res-card:nth-child(5) { animation-delay: 0.4s; }
+    .res-card:nth-child(6) { animation-delay: 0.5s; }
 
     @keyframes slideUp { to { opacity: 1; transform: translateY(0); } }
 
@@ -161,8 +154,8 @@
       box-shadow: 0 0 20px rgba(230, 204, 159, 0.2);
     }
 
-    /* Стили для Астрологии и Карты дня */
     .zodiac-symbol { font-size: 70px; margin-bottom: 5px; color: #e6cc9f; }
+    
     .card-box {
       text-align: center; padding: 30px 20px;
       background: linear-gradient(145deg, #202638, #161a27);
@@ -170,6 +163,8 @@
       margin-bottom: 16px;
     }
     .card-icon { font-size: 50px; margin-bottom: 15px; }
+    .ai-text { font-size: 15px; line-height: 1.6; color: #c0c1ce; text-align: left; font-style: italic; }
+    .ai-tag { display: inline-block; background: #30364a; padding: 4px 8px; border-radius: 6px; font-size: 10px; margin-bottom: 10px; text-transform: uppercase; letter-spacing: 1px; }
   </style>
 </head>
 
@@ -204,7 +199,7 @@
           <div class="item" onclick="goTo('astrology')">
             <div class="symbol">☾</div>
             <h3>Астрология</h3>
-            <p>Твой знак Зодиака</p>
+            <p>Твой знак и талисманы</p>
           </div>
           <div class="item" onclick="goTo('compatibility')">
             <div class="symbol">♡</div>
@@ -213,8 +208,8 @@
           </div>
           <div class="item" onclick="goTo('ai')">
             <div class="symbol">✦</div>
-            <h3>Карта дня</h3>
-            <p>Совет от Вселенной</p>
+            <h3>Спроси у Звезд</h3>
+            <p>Совет от ИИ-астролога</p>
           </div>
         </div>
       </section>
@@ -249,16 +244,16 @@
       </div>
     </div>
 
-    <!-- АСТРОЛОГИЯ -->
+    <!-- АСТРОЛОГИЯ (РАСШИРЕННАЯ) -->
     <div id="screen-astrology" class="screen">
       <button class="back-btn" onclick="goTo('home')">← Назад</button>
       <h1 style="font-size: 28px; margin-bottom: 10px;">Астрология</h1>
-      <p style="color: #aab0c0; font-size: 13px; line-height: 1.5; margin-bottom: 25px;">Узнай свой знак Зодиака, стихию и главные черты характера.</p>
+      <p style="color: #aab0c0; font-size: 13px; line-height: 1.5; margin-bottom: 25px;">Узнай свой знак, стихию, талисманы и совместимость.</p>
       <div class="input-group">
         <label>Дата рождения</label>
         <input type="date" id="astro-date">
       </div>
-      <button class="main-button" onclick="calculateAstrology()">Узнать знак</button>
+      <button class="main-button" onclick="calculateAstrology()">Узнать всё о знаке</button>
       <div id="astro-result">
         <div class="res-header">
           <div class="zodiac-symbol" id="astro-symbol">♌</div>
@@ -268,6 +263,9 @@
         <div class="res-card"><div class="res-card-title">✨ Характер</div><p id="astro-desc"></p></div>
         <div class="res-card"><div class="res-card-title">💚 В любви</div><p id="astro-love"></p></div>
         <div class="res-card"><div class="res-card-title">🎯 В работе</div><p id="astro-work"></p></div>
+        <div class="res-card"><div class="res-card-title">🪐 Планета-покровитель</div><p id="astro-planet"></p></div>
+        <div class="res-card"><div class="res-card-title">💎 Талисман и удача</div><p id="astro-talisman"></p></div>
+        <div class="res-card"><div class="res-card-title">🤝 Совместимость</div><p id="astro-compat"></p></div>
       </div>
     </div>
 
@@ -275,7 +273,7 @@
     <div id="screen-compatibility" class="screen">
       <button class="back-btn" onclick="goTo('home')">← Назад</button>
       <h1 style="font-size: 28px; margin-bottom: 10px;">Совместимость</h1>
-      <p style="color: #aab0c0; font-size: 13px; line-height: 1.5; margin-bottom: 25px;">Узнай, насколько вы подходите друг другу. Введи обе даты рождения.</p>
+      <p style="color: #aab0c0; font-size: 13px; line-height: 1.5; margin-bottom: 25px;">Узнай, насколько вы подходите друг другу.</p>
       <div class="input-group"><label>Ваша дата рождения</label><input type="date" id="date1"></div>
       <div class="input-group"><label>Дата рождения партнера</label><input type="date" id="date2"></div>
       <button class="main-button" onclick="calculateCompatibility()" style="margin-top: 10px;">Проверить союз</button>
@@ -291,17 +289,32 @@
       </div>
     </div>
 
-    <!-- КАРТА ДНЯ -->
+    <!-- ИИ-АСТРОЛОГ -->
     <div id="screen-ai" class="screen">
       <button class="back-btn" onclick="goTo('home')">← Назад</button>
-      <h1 style="font-size: 28px; margin-bottom: 10px;">Карта дня</h1>
-      <p style="color: #aab0c0; font-size: 13px; line-height: 1.5; margin-bottom: 25px;">Сделай глубокий вдох, задай мысленно вопрос и нажми кнопку.</p>
-      <button class="main-button" onclick="drawCard()" style="padding: 20px; font-size: 16px;">✨ Вытянуть карту</button>
+      <h1 style="font-size: 28px; margin-bottom: 10px;">Спроси у Звезд</h1>
+      <p style="color: #aab0c0; font-size: 13px; line-height: 1.5; margin-bottom: 25px;">Наш ИИ-астролог проанализирует вашу дату рождения и ответит на вопрос.</p>
+      
+      <div class="input-group">
+        <label>1. Ваша дата рождения</label>
+        <input type="date" id="ai-date">
+      </div>
+      <div class="input-group">
+        <label>2. Что вас волнует?</label>
+        <select id="ai-topic">
+          <option value="love">❤️ Любовь и отношения</option>
+          <option value="career">💼 Карьера и деньги</option>
+          <option value="energy">🔋 Энергия и здоровье</option>
+        </select>
+      </div>
+
+      <button class="main-button" onclick="askAI()" style="margin-top: 10px;">✨ Получить совет</button>
+
       <div id="ai-result">
         <div class="card-box">
-          <div class="card-icon" id="card-icon">🌟</div>
-          <div class="result-title" id="card-title" style="margin-bottom: 15px;">Новая надежда</div>
-          <p id="card-desc" style="color: #c0c1ce; font-size: 14px; line-height: 1.6; margin: 0;"></p>
+          <div class="ai-tag">Ответ ИИ-астролога</div>
+          <div class="card-icon" id="ai-icon">🔮</div>
+          <p class="ai-text" id="ai-text"></p>
         </div>
       </div>
     </div>
@@ -344,6 +357,13 @@
         else tg.BackButton.show();
       }
       window.scrollTo(0, 0);
+    }
+
+    function reduceToSingle(num) {
+      if (num < 10) return num;
+      if (num === 11 || num === 22 || num === 33) return num;
+      const sum = String(num).split('').reduce((acc, d) => acc + parseInt(d), 0);
+      return reduceToSingle(sum); 
     }
 
     // НУМЕРОЛОГИЯ
@@ -420,64 +440,49 @@
       if (tg) tg.HapticFeedback.notificationOccurred('success');
     }
 
-    function reduceToSingle(num) {
-      if (num < 10) return num;
-      if (num === 11 || num === 22 || num === 33) return num;
-      const sum = String(num).split('').reduce((acc, d) => acc + parseInt(d), 0);
-      return reduceToSingle(sum); 
-    }
-
-    // АСТРОЛОГИЯ
+    // РАСШИРЕННАЯ АСТРОЛОГИЯ
     const zodiacSigns = [
-      { name: "Козерог", symbol: "♑", element: "Земля", end: [1, 19], desc: "Целеустремленный, дисциплинированный и практичный. Ты знаешь, чего хочешь.", love: "Серьезен в отношениях. Если полюбит — навсегда.", work: "Трудоголик. Отличный стратег и управленец." },
-      { name: "Водолей", symbol: "♒", element: "Воздух", end: [2, 18], desc: "Независимый, оригинальный и дружелюбный. Ты мыслишь нестандартно.", love: "Ищет друга и единомышленника. Не терпит ограничений.", work: "Генератор идей. Отлично работает в команде." },
-      { name: "Рыбы", symbol: "♓", element: "Вода", end: [3, 20], desc: "Чувствительный, творческий и интуитивный. Ты живешь эмоциями.", love: "Романтичен и самоотвержен. Растворяется в партнере.", work: "Творческие профессии, где нужна интуиция." },
-      { name: "Овен", symbol: "♈", element: "Огонь", end: [4, 19], desc: "Энергичный, смелый и инициативный. Ты первопроходец.", love: "Страстный и прямой. Завоевывает объект своей любви.", work: "Лидер, предприниматель. Идеально там, где нужна скорость." },
-      { name: "Телец", symbol: "♉", element: "Земля", end: [5, 20], desc: "Надежный, терпеливый и любящий комфорт. Ты ценишь стабильность.", love: "Верный и заботливый. Проявляет любовь через заботу.", work: "Упорный и методичный. Отлично справляется с финансами." },
-      { name: "Близнецы", symbol: "♊", element: "Воздух", end: [6, 20], desc: "Общительный, любознательный и адаптивный. Ты быстро схватываешь информацию.", love: "Флиртует, любит разнообразие и умные разговоры.", work: "Журналистика, маркетинг, продажи." },
-      { name: "Рак", symbol: "♋", element: "Вода", end: [7, 22], desc: "Заботливый, эмоциональный и домашний. Ты очень ценишь семью.", love: "Ищет безопасность и уют. Очень привязан к партнеру.", work: "Психология, педагогика, HR." },
-      { name: "Лев", symbol: "♌", element: "Огонь", end: [8, 22], desc: "Уверенный, харизматичный и щедрый. Ты любишь быть в центре внимания.", love: "Романтик. Требует восхищения и дарит много тепла.", work: "Лидер, актер, руководитель." },
-      { name: "Дева", symbol: "♍", element: "Земля", end: [9, 22], desc: "Аналитичный, пунктуальный и практичный. Ты замечаешь мелочи.", love: "Скромна и требовательна. Выражает любовь через помощь.", work: "Аналитик, бухгалтер, врач." },
-      { name: "Весы", symbol: "♎", element: "Воздух", end: [10, 22], desc: "Дипломатичный, эстетичный и справедливый. Ты ценишь гармонию.", love: "Романтичны, ищут идеал. Не любят конфликты.", work: "Дизайн, юриспруденция, HR." },
-      { name: "Скорпион", symbol: "♏", element: "Вода", end: [11, 21], desc: "Страстный, загадочный и сильный. Ты обладаешь магнетизмом.", love: "Собственник. Отдается страсти полностью.", work: "Аналитик, следователь, психолог." },
-      { name: "Стрелец", symbol: "♐", element: "Огонь", end: [12, 21], desc: "Оптимистичный, свободолюбивый и философский. Ты искатель приключений.", love: "Легок на подъем. Ценит свободу и веселье.", work: "Туризм, преподавание, предпринимательство." },
-      { name: "Козерог", symbol: "♑", element: "Земля", end: [12, 31], desc: "Мудрый и серьезный. Ты всегда достигаешь поставленных целей.", love: "Надежный партнер. Строит отношения медленно.", work: "Бизнес, управление, финансы." }
+      { name: "Козерог", symbol: "♑", element: "Земля", planet: "Сатурн", talisman: "Гранат, оникс. Счастливые числа: 3, 7, 8.", end: [1, 19], desc: "Целеустремленный и практичный. Ты знаешь, чего хочешь.", love: "Серьезен. Если полюбит — навсегда.", work: "Трудоголик. Отличный стратег.", compat: "Идеально: Телец, Дева. Сложно: Овен, Весы." },
+      { name: "Водолей", symbol: "♒", element: "Воздух", planet: "Уран", talisman: "Аквамарин, аметист. Счастливые числа: 4, 8, 11.", end: [2, 18], desc: "Независимый и оригинальный. Мыслишь нестандартно.", love: "Ищет друга. Не терпит ограничений.", work: "Генератор идей. Любит свободу.", compat: "Идеально: Близнецы, Весы. Сложно: Телец, Скорпион." },
+      { name: "Рыбы", symbol: "♓", element: "Вода", planet: "Нептун", talisman: "Жемчуг, аметист. Счастливые числа: 3, 7, 12.", end: [3, 20], desc: "Чувствительный и интуитивный. Живешь эмоциями.", love: "Романтичен. Растворяется в партнере.", work: "Творческие профессии.", compat: "Идеально: Рак, Скорпион. Сложно: Дева, Стрелец." },
+      { name: "Овен", symbol: "♈", element: "Огонь", planet: "Марс", talisman: "Рубин, алмаз. Счастливые числа: 1, 9, 10.", end: [4, 19], desc: "Энергичный и смелый. Первопроходец.", love: "Страстный и прямой.", work: "Лидер и предприниматель.", compat: "Идеально: Лев, Стрелец. Сложно: Рак, Козерог." },
+      { name: "Телец", symbol: "♉", element: "Земля", planet: "Венера", talisman: "Изумруд, бирюза. Счастливые числа: 2, 6, 9.", end: [5, 20], desc: "Надежный и терпеливый. Ценишь комфорт.", love: "Верный и заботливый.", work: "Упорный и методичный.", compat: "Идеально: Дева, Козерог. Сложно: Лев, Водолей." },
+      { name: "Близнецы", symbol: "♊", element: "Воздух", planet: "Меркурий", talisman: "Агат, жемчуг. Счастливые числа: 3, 5, 7.", end: [6, 20], desc: "Общительный и любознательный.", love: "Любит разнообразие.", work: "Журналистика, маркетинг.", compat: "Идеально: Весы, Водолей. Сложно: Дева, Рыбы." },
+      { name: "Рак", symbol: "♋", element: "Вода", planet: "Луна", talisman: "Лунный камень, жемчуг. Счастливые числа: 2, 3, 7.", end: [7, 22], desc: "Заботливый и эмоциональный.", love: "Ищет безопасность. Очень привязан.", work: "Психология, педагогика.", compat: "Идеально: Скорпион, Рыбы. Сложно: Овен, Весы." },
+      { name: "Лев", symbol: "♌", element: "Огонь", planet: "Солнце", talisman: "Янтарь, рубин. Счастливые числа: 1, 3, 10.", end: [8, 22], desc: "Уверенный и харизматичный.", love: "Романтик. Требует восхищения.", work: "Лидер, руководитель.", compat: "Идеально: Овен, Стрелец. Сложно: Телец, Скорпион." },
+      { name: "Дева", symbol: "♍", element: "Земля", planet: "Меркурий", talisman: "Нефрит, сердолик. Счастливые числа: 5, 14, 23.", end: [9, 22], desc: "Аналитичная и практичная.", love: "Скромна. Выражает любовь через помощь.", work: "Аналитик, врач.", compat: "Идеально: Телец, Козерог. Сложно: Близнецы, Стрелец." },
+      { name: "Весы", symbol: "♎", element: "Воздух", planet: "Венера", talisman: "Опал, лазурит. Счастливые числа: 6, 15, 24.", end: [10, 22], desc: "Дипломатичные и эстетичные.", love: "Романтичны, ищут идеал.", work: "Дизайн, юриспруденция.", compat: "Идеально: Близнецы, Водолей. Сложно: Рак, Козерог." },
+      { name: "Скорпион", symbol: "♏", element: "Вода", planet: "Плутон", talisman: "Топаз, гранат. Счастливые числа: 4, 13, 22.", end: [11, 21], desc: "Страстный и загадочный.", love: "Собственник. Отдается страсти.", work: "Следователь, психолог.", compat: "Идеально: Рак, Рыбы. Сложно: Лев, Водолей." },
+      { name: "Стрелец", symbol: "♐", element: "Огонь", planet: "Юпитер", talisman: "Бирюза, сапфир. Счастливые числа: 3, 7, 9.", end: [12, 21], desc: "Оптимистичный и свободолюбивый.", love: "Легок на подъем.", work: "Туризм, преподавание.", compat: "Идеально: Овен, Лев. Сложно: Дева, Рыбы." },
+      { name: "Козерог", symbol: "♑", element: "Земля", planet: "Сатурн", talisman: "Оникс, гранат. Счастливые числа: 3, 7, 8.", end: [12, 31], desc: "Мудрый и серьезный.", love: "Надежный партнер.", work: "Бизнес, финансы.", compat: "Идеально: Телец, Дева. Сложно: Овен, Весы." }
     ];
+
+    function getZodiacSign(dateStr) {
+      if (!dateStr) return null;
+      const date = new Date(dateStr);
+      const month = date.getMonth() + 1;
+      const day = date.getDate();
+      
+      if (month === 1) return day <= 19 ? zodiacSigns[0] : zodiacSigns[1];
+      if (month === 2) return day <= 18 ? zodiacSigns[1] : zodiacSigns[2]; 
+      if (month === 3) return day <= 20 ? zodiacSigns[2] : zodiacSigns[3]; 
+      if (month === 4) return day <= 19 ? zodiacSigns[3] : zodiacSigns[4]; 
+      if (month === 5) return day <= 20 ? zodiacSigns[4] : zodiacSigns[5]; 
+      if (month === 6) return day <= 20 ? zodiacSigns[5] : zodiacSigns[6]; 
+      if (month === 7) return day <= 22 ? zodiacSigns[6] : zodiacSigns[7]; 
+      if (month === 8) return day <= 22 ? zodiacSigns[7] : zodiacSigns[8]; 
+      if (month === 9) return day <= 22 ? zodiacSigns[8] : zodiacSigns[9]; 
+      if (month === 10) return day <= 22 ? zodiacSigns[9] : zodiacSigns[10]; 
+      if (month === 11) return day <= 21 ? zodiacSigns[10] : zodiacSigns[11]; 
+      if (month === 12) return day <= 21 ? zodiacSigns[11] : zodiacSigns[0]; 
+      return null;
+    }
 
     function calculateAstrology() {
       const dateStr = document.getElementById('astro-date').value;
       if (!dateStr) return showAlert("Выберите дату рождения!");
-
-      const date = new Date(dateStr);
-      const month = date.getMonth() + 1;
-      const day = date.getDate();
-
-      let sign = zodiacSigns.find(s => (month === s.end[0] && day <= s.end[1]) || (month === (s.end[0] % 12) + 1 && day > 0 && s.end[0] !== month));
-      
-      // Упрощенная логика поиска (так как массив специфичен)
-      // Перебираем массив, пока не найдем подходящий
-      for (let i = 0; i < zodiacSigns.length; i++) {
-        let s = zodiacSigns[i];
-        if (month === s.end[0] && day <= s.end[1]) {
-           sign = s; break;
-        } else if (month === s.end[0] + 1 && zodiacSigns[i-1]) {
-           // Это для переходов, но структура массива уже выстроена по порядку
-        }
-      }
-      
-      // Более надежный поиск
-      if (month === 1) sign = day <= 19 ? zodiacSigns[0] : zodiacSigns[1]; // Козерог или Водолей
-      else if (month === 2) sign = day <= 18 ? zodiacSigns[1] : zodiacSigns[2]; 
-      else if (month === 3) sign = day <= 20 ? zodiacSigns[2] : zodiacSigns[3]; 
-      else if (month === 4) sign = day <= 19 ? zodiacSigns[3] : zodiacSigns[4]; 
-      else if (month === 5) sign = day <= 20 ? zodiacSigns[4] : zodiacSigns[5]; 
-      else if (month === 6) sign = day <= 20 ? zodiacSigns[5] : zodiacSigns[6]; 
-      else if (month === 7) sign = day <= 22 ? zodiacSigns[6] : zodiacSigns[7]; 
-      else if (month === 8) sign = day <= 22 ? zodiacSigns[7] : zodiacSigns[8]; 
-      else if (month === 9) sign = day <= 22 ? zodiacSigns[8] : zodiacSigns[9]; 
-      else if (month === 10) sign = day <= 22 ? zodiacSigns[9] : zodiacSigns[10]; 
-      else if (month === 11) sign = day <= 21 ? zodiacSigns[10] : zodiacSigns[11]; 
-      else if (month === 12) sign = day <= 21 ? zodiacSigns[11] : zodiacSigns[0]; 
+      const sign = getZodiacSign(dateStr);
+      if (!sign) return;
 
       document.getElementById('astro-symbol').textContent = sign.symbol;
       document.getElementById('astro-title').textContent = sign.name;
@@ -485,40 +490,53 @@
       document.getElementById('astro-desc').textContent = sign.desc;
       document.getElementById('astro-love').textContent = sign.love;
       document.getElementById('astro-work').textContent = sign.work;
+      document.getElementById('astro-planet').textContent = sign.planet;
+      document.getElementById('astro-talisman').textContent = sign.talisman;
+      document.getElementById('astro-compat').textContent = sign.compat;
 
       document.getElementById('astro-result').style.display = 'block';
       setTimeout(() => document.getElementById('astro-result').scrollIntoView({ behavior: 'smooth', block: 'start' }), 100);
       if (tg) tg.HapticFeedback.notificationOccurred('success');
     }
 
-    // КАРТА ДНЯ
-    const cards = [
-      { icon: "🌟", title: "Новая надежда", desc: "Сегодня отличный день, чтобы начать что-то новое. Не бойтесь делать первый шаг, Вселенная на вашей стороне." },
-      { icon: "🔮", title: "Доверься интуиции", desc: "Прислушайтесь к внутреннему голосу. Ваше подсознание знает ответ, даже если разум сомневается." },
-      { icon: "🌿", title: "Отдых и восстановление", desc: "Вы слишком много работали. Позвольте себе расслабиться, выспаться и набраться сил. Отдых — это тоже часть пути." },
-      { icon: "⚡", title: "Прорыв", desc: "Препятствия, которые казались непреодолимыми, начнут рушиться. Действуйте смело!" },
-      { icon: "🌙", title: "Время отпускать", desc: "То, что уходит, освобождает место для лучшего. Отпустите прошлое с благодарностью." },
-      { icon: "☀️", title: "Радость момента", desc: "Найдите красоту в мелочах. Сегодня хороший день, чтобы улыбнуться и поделиться теплом с близкими." },
-      { icon: "💎", title: "Скрытый потенциал", desc: "В вас есть талант, который вы не используете. Самое время раскрыть его и показать миру." }
-    ];
+    // ИИ-АСТРОЛОГ
+    const aiAdvices = {
+      love: [
+        "Звезды говорят, что сейчас ваше сердце открыто. Не бойтесь проявлять инициативу, но помните о своих границах. Венера благоволит искренним разговорам.",
+        "Возможен период неопределенности в отношениях. Ваша стихия подсказывает: не торопите события. Дайте ситуации время раскрыться естественным образом.",
+        "Это отличное время для укрепления связей. Планеты советуют устроить романтический вечер или просто уделить время близкому человеку без телефонов.",
+        "Ваша притягательность сейчас на пике. Однако астрологи предупреждают: не путайте страсть с настоящей близостью. Присмотритесь к деталям."
+      ],
+      career: [
+        "В профессиональной сфере открывается второе дыхание. Сатурн требует дисциплины, но Юпитер обещает награду. Не бойтесь брать на себя больше ответственности.",
+        "Сейчас не лучшее время для резких карьерных решений. Звезды советуют сосредоточиться на текущих задачах и накопить ресурсы перед новым рывком.",
+        "Вас ждет прорыв в финансовых вопросах. Возможно неожиданное предложение или удачная сделка. Главное — не упустить момент и проявить решительность.",
+        "Астрологическая карта указывает на необходимость обучения. Инвестиции в свои навыки сейчас принесут дивиденды в ближайшем будущем."
+      ],
+      energy: [
+        "Ваш энергетический потенциал высок, но не стоит его растрачивать впустую. Уделите время восстановлению и заземлению. Природа — ваш лучший целитель сегодня.",
+        "Планеты советуют обратить внимание на сон и питание. Ваш организм требует бережного отношения. Снизьте темп и прислушайтесь к сигналам тела.",
+        "Внутренний огонь требует выхода. Займитесь спортом или творчеством, чтобы трансформировать накопившееся напряжение в созидательное русло.",
+        "Сегодня возможны перепады настроения. Это связано с лунным циклом. Позвольте себе побыть в тишине, чтобы восстановить внутренний баланс."
+      ]
+    };
 
-    function drawCard() {
-      const randomCard = cards[Math.floor(Math.random() * cards.length)];
-      
-      document.getElementById('card-icon').textContent = randomCard.icon;
-      document.getElementById('card-title').textContent = randomCard.title;
-      document.getElementById('card-desc').textContent = randomCard.desc;
+    function askAI() {
+      const dateStr = document.getElementById('ai-date').value;
+      const topic = document.getElementById('ai-topic').value;
+      if (!dateStr) return showAlert("Пожалуйста, укажите вашу дату рождения для точного прогноза.");
 
-      const resultBox = document.getElementById('ai-result');
-      resultBox.style.display = 'block';
-      
-      // Перезапуск анимации
-      const cardBox = document.querySelector('.card-box');
-      cardBox.style.animation = 'none';
-      cardBox.offsetHeight; /* trigger reflow */
-      cardBox.style.animation = 'slideUp 0.4s ease forwards';
+      const sign = getZodiacSign(dateStr);
+      const adviceList = aiAdvices[topic];
+      const randomAdvice = adviceList[Math.floor(Math.random() * adviceList.length)];
 
-      setTimeout(() => resultBox.scrollIntoView({ behavior: 'smooth', block: 'start' }), 100);
+      const finalText = `Вы — ${sign.name} (${sign.symbol}). ${randomAdvice}`;
+
+      document.getElementById('ai-icon').textContent = sign.symbol;
+      document.getElementById('ai-text').textContent = finalText;
+
+      document.getElementById('ai-result').style.display = 'block';
+      setTimeout(() => document.getElementById('ai-result').scrollIntoView({ behavior: 'smooth', block: 'start' }), 100);
       if (tg) tg.HapticFeedback.impactOccurred('medium');
     }
 
