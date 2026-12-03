@@ -18,7 +18,7 @@
       position: relative;
     }
 
-    /* Экран загрузки */
+    /* Экран загрузки с кометой */
     #loader-screen {
       position: fixed; top: 0; left: 0; width: 100%; height: 100%;
       background: #0a0c14; z-index: 9999;
@@ -26,18 +26,45 @@
       transition: opacity 0.6s ease, visibility 0.6s;
     }
     #loader-screen.hidden { opacity: 0; visibility: hidden; }
-    .loader-logo {
-      font-size: 40px; color: #e6cc9f; font-weight: 700; letter-spacing: 8px;
-      text-shadow: 0 0 20px rgba(230,204,159,0.5);
-      animation: pulseLogo 1.5s infinite alternate;
+    
+    .loader-container {
+      position: relative; width: 150px; height: 150px;
+      display: flex; justify-content: center; align-items: center;
     }
-    .loader-spinner {
-      width: 50px; height: 50px; border: 3px solid rgba(230,204,159,0.1);
-      border-top-color: #e6cc9f; border-radius: 50%;
-      animation: spin 1s linear infinite; margin-top: 30px;
+    
+    .loader-sun {
+      position: absolute; font-size: 40px; animation: pulseSun 2s infinite alternate;
     }
-    @keyframes spin { to { transform: rotate(360deg); } }
-    @keyframes pulseLogo { from { opacity: 0.7; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+    .loader-moon {
+      position: absolute; font-size: 25px; top: 15px; right: 15px; 
+      animation: floatMoon 3s infinite ease-in-out;
+    }
+    
+    .loader-comet-orbit {
+      position: absolute; width: 140px; height: 140px;
+      border: 1px dashed rgba(230,204,159,0.2); border-radius: 50%;
+      animation: spinOrbit 3s linear infinite;
+    }
+    .loader-comet {
+      position: absolute; top: -5px; left: 50%; margin-left: -5px;
+      width: 10px; height: 10px; background: #e6cc9f; border-radius: 50%;
+      box-shadow: 0 0 15px 3px #e6cc9f;
+    }
+    .loader-comet::after {
+      content: ''; position: absolute; top: 2px; left: -25px;
+      width: 25px; height: 6px; background: linear-gradient(90deg, transparent, #e6cc9f);
+      border-radius: 50%; transform: rotate(-15deg); opacity: 0.8;
+    }
+
+    @keyframes spinOrbit { to { transform: rotate(360deg); } }
+    @keyframes pulseSun { from { transform: scale(0.9); opacity: 0.8; } to { transform: scale(1.1); opacity: 1; } }
+    @keyframes floatMoon { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-5px); } }
+
+    .loader-text {
+      color: #e6cc9f; font-size: 14px; letter-spacing: 3px; margin-top: 20px;
+      animation: pulseText 1.5s infinite alternate;
+    }
+    @keyframes pulseText { from { opacity: 0.5; } to { opacity: 1; } }
 
     /* Космический фон */
     #stars-container {
@@ -202,7 +229,7 @@
 
     /* Стили для Матрицы Пифагора */
     .matrix-grid {
-      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px;
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; margin-bottom: 20px;
     }
     .matrix-cell {
       background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
@@ -211,16 +238,23 @@
     }
     .matrix-cell .num { font-size: 18px; font-weight: 700; color: #e6cc9f; }
     .matrix-cell .label { font-size: 9px; color: #9297a9; margin-top: 4px; text-transform: uppercase; }
+    .matrix-desc { font-size: 12px; color: #aab0c0; line-height: 1.5; background: rgba(0,0,0,0.2); padding: 10px; border-radius: 8px; border-left: 2px solid #e6cc9f;}
     .lunar-info { display: flex; align-items: center; gap: 15px; margin-bottom: 15px; }
     .lunar-icon { font-size: 40px; }
   </style>
 </head>
 
 <body>
-  <!-- Экран загрузки -->
+  <!-- Экран загрузки с кометой -->
   <div id="loader-screen">
-    <div class="loader-logo">ZODIO</div>
-    <div class="loader-spinner"></div>
+    <div class="loader-container">
+      <div class="loader-sun">☀️</div>
+      <div class="loader-moon">🌙</div>
+      <div class="loader-comet-orbit">
+        <div class="loader-comet"></div>
+      </div>
+    </div>
+    <div class="loader-text">ALLIGNING STARS...</div>
   </div>
 
   <div id="stars-container"></div>
@@ -301,13 +335,14 @@
       <!-- Матрица Пифагора -->
       <div style="margin-top: 40px; border-top: 1px solid #303447; padding-top: 20px;">
         <h2 style="font-size: 18px; color: #d8bd91;">Матрица Пифагора (Психоматрица)</h2>
-        <p style="color: #aab0c0; font-size: 13px; line-height: 1.5; margin-bottom: 15px;">Более глубокий анализ личности по дате рождения.</p>
+        <p style="color: #aab0c0; font-size: 13px; line-height: 1.5; margin-bottom: 15px;">Глубокий анализ ваших врожденных качеств.</p>
         <button class="main-button" onclick="calculateMatrix()" style="background: transparent; border: 1px solid #e6cc9f; color: #e6cc9f; box-shadow: none;">Рассчитать Матрицу</button>
         
         <div id="matrix-result">
           <div class="res-card" style="margin-top: 20px;">
             <div class="res-card-title">Квадрат Пифагора</div>
             <div class="matrix-grid" id="matrix-grid"></div>
+            <div class="matrix-desc" id="matrix-desc">Нажмите, чтобы узнать расшифровку...</div>
             <button class="share-btn" onclick="shareToChat('Моя Матрица Пифагора рассчитана в ZODIO!')">📤 Поделиться в чат</button>
           </div>
         </div>
@@ -454,7 +489,7 @@
     window.addEventListener('load', () => {
       setTimeout(() => {
         document.getElementById('loader-screen').classList.add('hidden');
-      }, 1000);
+      }, 2000); // 2 секунды для красоты
     });
 
     // --- ФОН ---
@@ -494,6 +529,18 @@
     }
 
     // --- МАТРИЦА ПИФАГОРА ---
+    const matrixMeanings = {
+      "1 (Характер)": "Сила воли, эго, лидерство. Чем больше единиц, тем сильнее характер.",
+      "2 (Энергия)": "Биоэнергия, здоровье. Отвечает за выносливость и общение.",
+      "3 (Интерес)": "Любознательность, тяга к наукам и творчеству.",
+      "4 (Здоровье)": "Физическое тело, красота, сила.",
+      "5 (Логика)": "Интуиция, умение планировать и анализировать.",
+      "6 (Труд)": "Физический труд, мастерство, склонность к работе руками.",
+      "7 (Удача)": "Ангелы-хранители, талант, везение.",
+      "8 (Долг)": "Чувство долга, ответственность перед семьей и обществом.",
+      "9 (Память)": "Умственные способности, память, ясновидение."
+    };
+
     function calculateMatrix() {
       const dateInput = document.getElementById('birthdate').value;
       if (!dateInput) return showAlert("Выберите дату рождения!");
@@ -520,11 +567,18 @@
       };
       
       let gridHtml = '';
+      let descHtml = '<strong style="color:#e6cc9f;">Что это значит:</strong><br>';
+      
       for (let key in matrix) {
         gridHtml += `<div class="matrix-cell"><div class="num">${matrix[key]}</div><div class="label">${key}</div></div>`;
+        // Добавляем описание только для тех ячеек, где есть цифры
+        if (matrix[key] > 0) {
+          descHtml += `<span style="color:#d8bd91;">${key}:</span> ${matrixMeanings[key]}<br>`;
+        }
       }
       
       document.getElementById('matrix-grid').innerHTML = gridHtml;
+      document.getElementById('matrix-desc').innerHTML = descHtml;
       document.getElementById('matrix-result').style.display = 'block';
       document.getElementById('matrix-result').scrollIntoView({ behavior: 'smooth' });
       
