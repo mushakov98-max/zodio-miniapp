@@ -171,11 +171,19 @@
     .cta-btn:active { background: #3e4762; }
 
     .share-btn {
-      margin-top: 15px; background: transparent; border: 1px solid #444354;
+      margin-top: 10px; background: transparent; border: 1px solid #444354;
       color: #e6cc9f; padding: 12px; border-radius: 10px; font-size: 12px; font-weight: 600;
       width: 100%; cursor: pointer; display: flex; justify-content: center; align-items: center; gap: 8px;
     }
     .share-btn:active { background: #202638; }
+
+    .group-btn {
+      margin-top: 10px; background: transparent; border: 1px solid #e6cc9f;
+      color: #e6cc9f; padding: 12px; border-radius: 10px; font-size: 12px; font-weight: 600;
+      width: 100%; cursor: pointer; display: flex; justify-content: center; align-items: center; gap: 8px;
+      transition: background 0.2s;
+    }
+    .group-btn:active { background: rgba(230, 204, 159, 0.1); }
 
     .percent-circle {
       width: 120px; height: 120px; border-radius: 50%; border: 4px solid #e6cc9f;
@@ -290,6 +298,11 @@
           </div>
         </div>
       </section>
+
+      <!-- Кнопка в группу на главной -->
+      <div style="margin-top: 20px;">
+        <button class="group-btn" onclick="openGroup()">💬 Вступить в наше сообщество</button>
+      </div>
     </div>
 
     <!-- НУМЕРОЛОГИЯ (с Матрицей) -->
@@ -313,6 +326,7 @@
           <p id="res-essence"></p>
           <a href="#" class="cta-btn" onclick="openTelegram('Нумерология')">Узнать полный разбор →</a>
           <button class="share-btn" onclick="shareToChat('Моё число судьбы: ' + document.getElementById('res-title').textContent)">📤 Поделиться в чат</button>
+          <button class="group-btn" onclick="openGroup()">💬 Вступить в сообщество</button>
         </div>
         <div class="res-card"><div class="res-card-title">💪 Сильные стороны</div><p id="res-strengths"></p></div>
         <div class="res-card"><div class="res-card-title">🌱 Зоны роста</div><p id="res-weaknesses"></p></div>
@@ -331,6 +345,7 @@
             <div class="matrix-grid" id="matrix-grid"></div>
             <div class="matrix-desc" id="matrix-desc">Нажмите, чтобы узнать расшифровку...</div>
             <button class="share-btn" onclick="shareToChat('Моя Матрица Пифагора рассчитана в ZODIO!')">📤 Поделиться в чат</button>
+            <button class="group-btn" onclick="openGroup()">💬 Обсудить в сообществе</button>
           </div>
         </div>
       </div>
@@ -350,6 +365,7 @@
         </div>
         <div class="res-card-title" style="margin-top: 15px;">Совет на сегодня</div>
         <p id="lunar-advice"></p>
+        <button class="group-btn" onclick="openGroup()">💬 Вступить в сообщество</button>
       </div>
     </div>
 
@@ -373,6 +389,7 @@
           <p id="astro-desc"></p>
           <a href="#" class="cta-btn" onclick="openTelegram('Астрология')">Получить натальную карту →</a>
           <button class="share-btn" onclick="shareToChat('Мой знак зодиака: ' + document.getElementById('astro-title').textContent)">📤 Поделиться в чат</button>
+          <button class="group-btn" onclick="openGroup()">💬 Обсудить в сообществе</button>
         </div>
         <div class="res-card"><div class="res-card-title">💚 В любви</div><p id="astro-love"></p></div>
         <div class="res-card"><div class="res-card-title">🎯 В работе</div><p id="astro-work"></p></div>
@@ -399,6 +416,7 @@
           <p id="compat-dynamic"></p>
           <a href="#" class="cta-btn" onclick="openTelegram('Совместимость')">Заказать глубокий анализ →</a>
           <button class="share-btn" onclick="shareToChat('Наша совместимость: ' + document.getElementById('compat-percent').textContent)">📤 Поделиться в чат</button>
+          <button class="group-btn" onclick="openGroup()">💬 Обсудить в сообществе</button>
         </div>
         <div class="res-card"><div class="res-card-title">💚 Сильные стороны</div><p id="compat-pros"></p></div>
         <div class="res-card"><div class="res-card-title">⚠️ Зоны риска</div><p id="compat-cons"></p></div>
@@ -430,6 +448,7 @@
           <p class="ai-text" id="ai-text"></p>
           <a href="#" class="cta-btn" onclick="openTelegram('Прогноз')">Узнать полный прогноз →</a>
           <button class="share-btn" onclick="shareToChat('Мой прогноз на день: ' + document.getElementById('ai-text').textContent)">📤 Поделиться в чат</button>
+          <button class="group-btn" onclick="openGroup()">💬 Обсудить в сообществе</button>
         </div>
       </div>
     </div>
@@ -449,6 +468,7 @@
         <div class="input-group"><label>Дата рождения</label><input type="date" id="input-dob"></div>
         <button class="main-button" onclick="saveProfile()">Сохранить</button>
       </div>
+      <button class="group-btn" onclick="openGroup()" style="margin-top: 20px;">💬 Вступить в сообщество</button>
     </div>
 
     <!-- ИСТОРИЯ -->
@@ -470,6 +490,7 @@
 
   <script>
     const YOUR_TELEGRAM = 'asrtologsergey'; 
+    const YOUR_GROUP_LINK = 'https://t.me/+SrovqZkawkozZDli'; // Ссылка на вашу группу
     const tg = window.Telegram?.WebApp;
     
     // --- ЛОАДЕР ---
@@ -585,6 +606,15 @@
       } else {
         navigator.clipboard.writeText(fullText);
         alert('Текст скопирован!');
+      }
+    }
+
+    // --- ПЕРЕХОД В ГРУППУ ---
+    function openGroup() {
+      if (tg) {
+        tg.openTelegramLink(YOUR_GROUP_LINK);
+      } else {
+        window.open(YOUR_GROUP_LINK, '_blank');
       }
     }
 
