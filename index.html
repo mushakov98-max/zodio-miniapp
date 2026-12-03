@@ -161,10 +161,8 @@
       box-shadow: 0 0 20px rgba(230, 204, 159, 0.2);
     }
 
-    /* Стили для Астрологии */
-    .zodiac-symbol { font-size: 70px; margin-bottom: 5px; }
-    
-    /* Стили для ИИ-карты */
+    /* Стили для Астрологии и Карты дня */
+    .zodiac-symbol { font-size: 70px; margin-bottom: 5px; color: #e6cc9f; }
     .card-box {
       text-align: center; padding: 30px 20px;
       background: linear-gradient(145deg, #202638, #161a27);
@@ -178,7 +176,7 @@
 <body>
   <main class="container">
 
-    <!-- ЭКРАН 1: ГЛАВНАЯ -->
+    <!-- ГЛАВНАЯ -->
     <div id="screen-home" class="screen active">
       <header>
         <div>
@@ -192,9 +190,7 @@
         <div class="eyebrow" id="eyebrow">ТВОЯ ИСТОРИЯ НАЧИНАЕТСЯ ЗДЕСЬ</div>
         <h1>Познай себя глубже.</h1>
         <p>Исследуй свою личность, жизненные сценарии, отношения и возможности через астрологию и нумерологию.</p>
-        <button class="main-button" onclick="goTo('numerology')">
-          Открыть свой профиль
-        </button>
+        <button class="main-button" onclick="goTo('numerology')">Открыть свой профиль</button>
       </section>
 
       <section>
@@ -230,120 +226,83 @@
       </footer>
     </div>
 
-    <!-- ЭКРАН 2: НУМЕРОЛОГИЯ -->
+    <!-- НУМЕРОЛОГИЯ -->
     <div id="screen-numerology" class="screen">
       <button class="back-btn" onclick="goTo('home')">← Назад</button>
-      
       <h1 style="font-size: 28px; margin-bottom: 10px;">Число Судьбы</h1>
-      <p style="color: #aab0c0; font-size: 13px; line-height: 1.5; margin-bottom: 25px;">
-        Введи свою дату рождения, чтобы узнать свой главный жизненный код.
-      </p>
-
+      <p style="color: #aab0c0; font-size: 13px; line-height: 1.5; margin-bottom: 25px;">Введи свою дату рождения, чтобы узнать свой главный жизненный код.</p>
       <div class="input-group">
-        <label>Дата рождения (ДД.ММ.ГГГГ)</label>
+        <label>Дата рождения</label>
         <input type="date" id="birthdate">
       </div>
-
       <button class="main-button" onclick="calculateNumerology()">Рассчитать код</button>
-
       <div id="result-container">
         <div class="res-header">
           <div class="result-number" id="res-num">7</div>
           <div class="result-title" id="res-title">Аналитик</div>
         </div>
-
-        <div class="res-card"><div class="res-card-title">✨ Суть</div><p id="res-essence">Текст</p></div>
-        <div class="res-card"><div class="res-card-title">💪 Сильные стороны</div><p id="res-strengths">Текст</p></div>
-        <div class="res-card"><div class="res-card-title">🌱 Зоны роста</div><p id="res-weaknesses">Текст</p></div>
-        <div class="res-card"><div class="res-card-title">💡 Совет</div><p id="res-advice">Текст</p></div>
-
-        <button class="share-btn" onclick="shareResult()">
-          <span>📤</span> Поделиться результатом
-        </button>
+        <div class="res-card"><div class="res-card-title">✨ Суть</div><p id="res-essence"></p></div>
+        <div class="res-card"><div class="res-card-title">💪 Сильные стороны</div><p id="res-strengths"></p></div>
+        <div class="res-card"><div class="res-card-title">🌱 Зоны роста</div><p id="res-weaknesses"></p></div>
+        <div class="res-card"><div class="res-card-title">💡 Совет</div><p id="res-advice"></p></div>
+        <button class="share-btn" onclick="shareResult()"><span>📤</span> Поделиться результатом</button>
       </div>
     </div>
 
-    <!-- ЭКРАН 3: АСТРОЛОГИЯ -->
+    <!-- АСТРОЛОГИЯ -->
     <div id="screen-astrology" class="screen">
       <button class="back-btn" onclick="goTo('home')">← Назад</button>
-      
       <h1 style="font-size: 28px; margin-bottom: 10px;">Астрология</h1>
-      <p style="color: #aab0c0; font-size: 13px; line-height: 1.5; margin-bottom: 25px;">
-        Узнай свой знак Зодиака, стихию и главные черты характера.
-      </p>
-
+      <p style="color: #aab0c0; font-size: 13px; line-height: 1.5; margin-bottom: 25px;">Узнай свой знак Зодиака, стихию и главные черты характера.</p>
       <div class="input-group">
         <label>Дата рождения</label>
         <input type="date" id="astro-date">
       </div>
-
       <button class="main-button" onclick="calculateAstrology()">Узнать знак</button>
-
       <div id="astro-result">
         <div class="res-header">
           <div class="zodiac-symbol" id="astro-symbol">♌</div>
           <div class="result-title" id="astro-title">Лев</div>
           <p style="color: #aab0c0; font-size: 12px; margin-top: 5px;" id="astro-element">Стихия: Огонь</p>
         </div>
-
-        <div class="res-card"><div class="res-card-title">✨ Характер</div><p id="astro-desc">Текст</p></div>
-        <div class="res-card"><div class="res-card-title">💚 В любви</div><p id="astro-love">Текст</p></div>
-        <div class="res-card"><div class="res-card-title">🎯 В работе</div><p id="astro-work">Текст</p></div>
+        <div class="res-card"><div class="res-card-title">✨ Характер</div><p id="astro-desc"></p></div>
+        <div class="res-card"><div class="res-card-title">💚 В любви</div><p id="astro-love"></p></div>
+        <div class="res-card"><div class="res-card-title">🎯 В работе</div><p id="astro-work"></p></div>
       </div>
     </div>
 
-    <!-- ЭКРАН 4: СОВМЕСТИМОСТЬ -->
+    <!-- СОВМЕСТИМОСТЬ -->
     <div id="screen-compatibility" class="screen">
       <button class="back-btn" onclick="goTo('home')">← Назад</button>
-      
       <h1 style="font-size: 28px; margin-bottom: 10px;">Совместимость</h1>
-      <p style="color: #aab0c0; font-size: 13px; line-height: 1.5; margin-bottom: 25px;">
-        Узнай, насколько вы подходите друг другу. Введи обе даты рождения.
-      </p>
-
-      <div class="input-group">
-        <label>Ваша дата рождения</label>
-        <input type="date" id="date1">
-      </div>
-      <div class="input-group">
-        <label>Дата рождения партнера</label>
-        <input type="date" id="date2">
-      </div>
-
+      <p style="color: #aab0c0; font-size: 13px; line-height: 1.5; margin-bottom: 25px;">Узнай, насколько вы подходите друг другу. Введи обе даты рождения.</p>
+      <div class="input-group"><label>Ваша дата рождения</label><input type="date" id="date1"></div>
+      <div class="input-group"><label>Дата рождения партнера</label><input type="date" id="date2"></div>
       <button class="main-button" onclick="calculateCompatibility()" style="margin-top: 10px;">Проверить союз</button>
-
       <div id="compat-result">
         <div class="res-header">
           <div class="percent-circle" id="compat-percent">85%</div>
           <div class="result-title" id="compat-title" style="font-size: 18px;">Идеальный тандем</div>
         </div>
-        <div class="res-card"><div class="res-card-title">🔥 Динамика</div><p id="compat-dynamic">Текст</p></div>
-        <div class="res-card"><div class="res-card-title">💚 Сильные стороны</div><p id="compat-pros">Текст</p></div>
-        <div class="res-card"><div class="res-card-title">⚠️ Зоны риска</div><p id="compat-cons">Текст</p></div>
-        <div class="res-card"><div class="res-card-title">💡 Совет</div><p id="compat-advice">Текст</p></div>
+        <div class="res-card"><div class="res-card-title">🔥 Динамика</div><p id="compat-dynamic"></p></div>
+        <div class="res-card"><div class="res-card-title">💚 Сильные стороны</div><p id="compat-pros"></p></div>
+        <div class="res-card"><div class="res-card-title">⚠️ Зоны риска</div><p id="compat-cons"></p></div>
+        <div class="res-card"><div class="res-card-title">💡 Совет</div><p id="compat-advice"></p></div>
       </div>
     </div>
 
-    <!-- ЭКРАН 5: КАРТА ДНЯ -->
+    <!-- КАРТА ДНЯ -->
     <div id="screen-ai" class="screen">
       <button class="back-btn" onclick="goTo('home')">← Назад</button>
-      
       <h1 style="font-size: 28px; margin-bottom: 10px;">Карта дня</h1>
-      <p style="color: #aab0c0; font-size: 13px; line-height: 1.5; margin-bottom: 25px;">
-        Сделай глубокий вдох, задай мысленно вопрос и нажми кнопку. Вселенная даст совет на сегодня.
-      </p>
-
-      <button class="main-button" onclick="drawCard()" style="padding: 20px; font-size: 16px;">
-        ✨ Вытянуть карту
-      </button>
-
+      <p style="color: #aab0c0; font-size: 13px; line-height: 1.5; margin-bottom: 25px;">Сделай глубокий вдох, задай мысленно вопрос и нажми кнопку.</p>
+      <button class="main-button" onclick="drawCard()" style="padding: 20px; font-size: 16px;">✨ Вытянуть карту</button>
       <div id="ai-result">
         <div class="card-box">
           <div class="card-icon" id="card-icon">🌟</div>
           <div class="result-title" id="card-title" style="margin-bottom: 15px;">Новая надежда</div>
           <p id="card-desc" style="color: #c0c1ce; font-size: 14px; line-height: 1.6; margin: 0;"></p>
         </div>
-        <button class="share-btn" onclick="goTo('home')">На главную</button>
       </div>
     </div>
 
@@ -380,7 +339,6 @@
     function goTo(screenId) {
       document.querySelectorAll('.screen').forEach(el => el.classList.remove('active'));
       document.getElementById('screen-' + screenId).classList.add('active');
-      
       if (tg) {
         if (screenId === 'home') tg.BackButton.hide();
         else tg.BackButton.show();
@@ -388,9 +346,9 @@
       window.scrollTo(0, 0);
     }
 
-    // === 1. НУМЕРОЛОГИЯ ===
+    // НУМЕРОЛОГИЯ
     const numerologyData = {
-      1: { title: "Лидер", essence: "Ты — первопроходец. Твоя энергия направлена на действие, независимость и достижение целей.", strengths: "Решительность, смелость, харизма.", weaknesses: "Эгоцентризм, упрямство.", advice: "Учись слушать других." },
+      1: { title: "Лидер", essence: "Ты — первопроходец. Твоя энергия направлена на действие и независимость.", strengths: "Решительность, смелость, харизма.", weaknesses: "Эгоцентризм, упрямство.", advice: "Учись слушать других." },
       2: { title: "Дипломат", essence: "Ты — мастер отношений. Твоя жизнь строится на партнерстве и гармонии.", strengths: "Эмпатия, тактичность, верность.", weaknesses: "Нерешительность, обидчивость.", advice: "Не бойся отстаивать свои границы." },
       3: { title: "Творец", essence: "Ты — муза и генератор идей. Твоя жизнь — это самовыражение.", strengths: "Креативность, оптимизм, артистизм.", weaknesses: "Поверхностность, разбрасывание энергией.", advice: "Найди дисциплину в творчестве." },
       4: { title: "Строитель", essence: "Ты ценишь порядок, стабильность и труд. Ты превращаешь хаос в систему.", strengths: "Ответственность, трудолюбие, надежность.", weaknesses: "Консерватизм, страх перемен.", advice: "Иногда отпускай контроль." },
@@ -424,7 +382,7 @@
       if (tg) tg.HapticFeedback.notificationOccurred('success');
     }
 
-    // === 2. СОВМЕСТИМОСТЬ ===
+    // СОВМЕСТИМОСТЬ
     const compatData = {
       1: { title: "Творческий союз", percent: "92%", dynamic: "Вам точно не будет скучно. Вы вдохновляете друг друга.", pros: "Много смеха, общих идей и приключений.", cons: "Соревнование за внимание.", advice: "Учитесь делить обязанности." },
       2: { title: "Глубокая связь", percent: "88%", dynamic: "Вы чувствуете друг друга без слов. Союз на доверии.", pros: "Поддержка в трудную минуту.", cons: "Излишние переживания.", advice: "Говорите о том, что беспокоит, прямо." },
@@ -469,16 +427,121 @@
       return reduceToSingle(sum); 
     }
 
-    // === 3. АСТРОЛОГИЯ ===
+    // АСТРОЛОГИЯ
     const zodiacSigns = [
-      { name: "Козерог", symbol: "♑", element: "Земля", end: [1, 19], desc: "Целеустремленный, дисциплинированный и практичный. Ты знаешь, чего хочешь, и идёшь к этому.", love: "Серьезен в отношениях. Долго присматривается, но если полюбит — навсегда.", work: "Трудоголик. Отличный стратег и управленец." },
-      { name: "Водолей", symbol: "♒", element: "Воздух", end: [2, 18], desc: "Независимый, оригинальный и дружелюбный. Ты мыслишь нестандартно и ценишь свободу.", love: "Ищет друга и единомышленника. Не терпит ограничений.", work: "Генератор идей. Отлично работает в команде инноваторов." },
-      { name: "Рыбы", symbol: "♓", element: "Вода", end: [3, 20], desc: "Чувствительный, творческий и интуитивный. Ты живешь эмоциями и умеешь сострадать.", love: "Романтичен и самоотвержен. Растворяется в партнере.", work: "Творческие профессии, где нужна интуиция и эмпатия." },
-      { name: "Овен", symbol: "♈", element: "Огонь", end: [4, 19], desc: "Энергичный, смелый и инициативный. Ты первопроходец, который не боится рисковать.", love: "Страстный и прямой. Завоевывает объект своей любви.", work: "Лидер, предприниматель. Идеально там, где нужна скорость." },
-      { name: "Телец", symbol: "♉", element: "Земля", end: [5, 20], desc: "Надежный, терпеливый и любящий комфорт. Ты ценишь стабильность и материальные блага.", love: "Верный и заботливый. Проявляет любовь через заботу и подарки.", work: "Упорный и методичный. Отлично справляется с финансами." },
-      { name: "Близнецы", symbol: "♊", element: "Воздух", end: [6, 20], desc: "Общительный, любознательный и адаптивный. Ты быстро схватываешь информацию.", love: "Флиртует, любит разнообразие и умные разговоры.", work: "Журналистика, маркетинг, продажи — везде, где нужно говорить." },
-      { name: "Рак", symbol: "♋", element: "Вода", end: [7, 22], desc: "Заботливый, эмоциональный и домашний. Ты очень ценишь семью и близких.", love: "Ищет безопасность и уют. Очень привязан к партнеру.", work: "Психология, педагогика, HR. Умеет создавать уют в коллективе." },
-      { name: "Лев", symbol: "♌", element: "Огонь", end: [8, 22], desc: "Уверенный, харизматичный и щедрый. Ты любишь быть в центре внимания и вести за собой.", love: "Романтик. Требует восхищения и дарит много тепла.", work: "Лидер, актер, руководитель. Прирожденный начальник." },
-      { name: "Дева", symbol: "♍", element: "Земля", end: [9, 22], desc: "Аналитичный, пунктуальный и практичный. Ты замечаешь мелочи и любишь порядок.", love: "Скромна и требовательна. Выражает любовь через помощь.", work: "Аналитик, бухгалтер, врач. Идеальный исполнитель." },
-      { name: "Весы", symbol: "♎", element: "Воздух", end: [10, 22], desc: "Дипломатичный, эстетичный и справедливый. Ты ценишь гармонию и отношения.", love: "Романтичны, ищут идеал. Не любят конфликты.", work: "Дизайн, юриспруденция, HR. Умеет договариваться." },
-      { name: "Скорпион", symbol: "♏", element: "Вода", end: [11, 21], desc
+      { name: "Козерог", symbol: "♑", element: "Земля", end: [1, 19], desc: "Целеустремленный, дисциплинированный и практичный. Ты знаешь, чего хочешь.", love: "Серьезен в отношениях. Если полюбит — навсегда.", work: "Трудоголик. Отличный стратег и управленец." },
+      { name: "Водолей", symbol: "♒", element: "Воздух", end: [2, 18], desc: "Независимый, оригинальный и дружелюбный. Ты мыслишь нестандартно.", love: "Ищет друга и единомышленника. Не терпит ограничений.", work: "Генератор идей. Отлично работает в команде." },
+      { name: "Рыбы", symbol: "♓", element: "Вода", end: [3, 20], desc: "Чувствительный, творческий и интуитивный. Ты живешь эмоциями.", love: "Романтичен и самоотвержен. Растворяется в партнере.", work: "Творческие профессии, где нужна интуиция." },
+      { name: "Овен", symbol: "♈", element: "Огонь", end: [4, 19], desc: "Энергичный, смелый и инициативный. Ты первопроходец.", love: "Страстный и прямой. Завоевывает объект своей любви.", work: "Лидер, предприниматель. Идеально там, где нужна скорость." },
+      { name: "Телец", symbol: "♉", element: "Земля", end: [5, 20], desc: "Надежный, терпеливый и любящий комфорт. Ты ценишь стабильность.", love: "Верный и заботливый. Проявляет любовь через заботу.", work: "Упорный и методичный. Отлично справляется с финансами." },
+      { name: "Близнецы", symbol: "♊", element: "Воздух", end: [6, 20], desc: "Общительный, любознательный и адаптивный. Ты быстро схватываешь информацию.", love: "Флиртует, любит разнообразие и умные разговоры.", work: "Журналистика, маркетинг, продажи." },
+      { name: "Рак", symbol: "♋", element: "Вода", end: [7, 22], desc: "Заботливый, эмоциональный и домашний. Ты очень ценишь семью.", love: "Ищет безопасность и уют. Очень привязан к партнеру.", work: "Психология, педагогика, HR." },
+      { name: "Лев", symbol: "♌", element: "Огонь", end: [8, 22], desc: "Уверенный, харизматичный и щедрый. Ты любишь быть в центре внимания.", love: "Романтик. Требует восхищения и дарит много тепла.", work: "Лидер, актер, руководитель." },
+      { name: "Дева", symbol: "♍", element: "Земля", end: [9, 22], desc: "Аналитичный, пунктуальный и практичный. Ты замечаешь мелочи.", love: "Скромна и требовательна. Выражает любовь через помощь.", work: "Аналитик, бухгалтер, врач." },
+      { name: "Весы", symbol: "♎", element: "Воздух", end: [10, 22], desc: "Дипломатичный, эстетичный и справедливый. Ты ценишь гармонию.", love: "Романтичны, ищут идеал. Не любят конфликты.", work: "Дизайн, юриспруденция, HR." },
+      { name: "Скорпион", symbol: "♏", element: "Вода", end: [11, 21], desc: "Страстный, загадочный и сильный. Ты обладаешь магнетизмом.", love: "Собственник. Отдается страсти полностью.", work: "Аналитик, следователь, психолог." },
+      { name: "Стрелец", symbol: "♐", element: "Огонь", end: [12, 21], desc: "Оптимистичный, свободолюбивый и философский. Ты искатель приключений.", love: "Легок на подъем. Ценит свободу и веселье.", work: "Туризм, преподавание, предпринимательство." },
+      { name: "Козерог", symbol: "♑", element: "Земля", end: [12, 31], desc: "Мудрый и серьезный. Ты всегда достигаешь поставленных целей.", love: "Надежный партнер. Строит отношения медленно.", work: "Бизнес, управление, финансы." }
+    ];
+
+    function calculateAstrology() {
+      const dateStr = document.getElementById('astro-date').value;
+      if (!dateStr) return showAlert("Выберите дату рождения!");
+
+      const date = new Date(dateStr);
+      const month = date.getMonth() + 1;
+      const day = date.getDate();
+
+      let sign = zodiacSigns.find(s => (month === s.end[0] && day <= s.end[1]) || (month === (s.end[0] % 12) + 1 && day > 0 && s.end[0] !== month));
+      
+      // Упрощенная логика поиска (так как массив специфичен)
+      // Перебираем массив, пока не найдем подходящий
+      for (let i = 0; i < zodiacSigns.length; i++) {
+        let s = zodiacSigns[i];
+        if (month === s.end[0] && day <= s.end[1]) {
+           sign = s; break;
+        } else if (month === s.end[0] + 1 && zodiacSigns[i-1]) {
+           // Это для переходов, но структура массива уже выстроена по порядку
+        }
+      }
+      
+      // Более надежный поиск
+      if (month === 1) sign = day <= 19 ? zodiacSigns[0] : zodiacSigns[1]; // Козерог или Водолей
+      else if (month === 2) sign = day <= 18 ? zodiacSigns[1] : zodiacSigns[2]; 
+      else if (month === 3) sign = day <= 20 ? zodiacSigns[2] : zodiacSigns[3]; 
+      else if (month === 4) sign = day <= 19 ? zodiacSigns[3] : zodiacSigns[4]; 
+      else if (month === 5) sign = day <= 20 ? zodiacSigns[4] : zodiacSigns[5]; 
+      else if (month === 6) sign = day <= 20 ? zodiacSigns[5] : zodiacSigns[6]; 
+      else if (month === 7) sign = day <= 22 ? zodiacSigns[6] : zodiacSigns[7]; 
+      else if (month === 8) sign = day <= 22 ? zodiacSigns[7] : zodiacSigns[8]; 
+      else if (month === 9) sign = day <= 22 ? zodiacSigns[8] : zodiacSigns[9]; 
+      else if (month === 10) sign = day <= 22 ? zodiacSigns[9] : zodiacSigns[10]; 
+      else if (month === 11) sign = day <= 21 ? zodiacSigns[10] : zodiacSigns[11]; 
+      else if (month === 12) sign = day <= 21 ? zodiacSigns[11] : zodiacSigns[0]; 
+
+      document.getElementById('astro-symbol').textContent = sign.symbol;
+      document.getElementById('astro-title').textContent = sign.name;
+      document.getElementById('astro-element').textContent = "Стихия: " + sign.element;
+      document.getElementById('astro-desc').textContent = sign.desc;
+      document.getElementById('astro-love').textContent = sign.love;
+      document.getElementById('astro-work').textContent = sign.work;
+
+      document.getElementById('astro-result').style.display = 'block';
+      setTimeout(() => document.getElementById('astro-result').scrollIntoView({ behavior: 'smooth', block: 'start' }), 100);
+      if (tg) tg.HapticFeedback.notificationOccurred('success');
+    }
+
+    // КАРТА ДНЯ
+    const cards = [
+      { icon: "🌟", title: "Новая надежда", desc: "Сегодня отличный день, чтобы начать что-то новое. Не бойтесь делать первый шаг, Вселенная на вашей стороне." },
+      { icon: "🔮", title: "Доверься интуиции", desc: "Прислушайтесь к внутреннему голосу. Ваше подсознание знает ответ, даже если разум сомневается." },
+      { icon: "🌿", title: "Отдых и восстановление", desc: "Вы слишком много работали. Позвольте себе расслабиться, выспаться и набраться сил. Отдых — это тоже часть пути." },
+      { icon: "⚡", title: "Прорыв", desc: "Препятствия, которые казались непреодолимыми, начнут рушиться. Действуйте смело!" },
+      { icon: "🌙", title: "Время отпускать", desc: "То, что уходит, освобождает место для лучшего. Отпустите прошлое с благодарностью." },
+      { icon: "☀️", title: "Радость момента", desc: "Найдите красоту в мелочах. Сегодня хороший день, чтобы улыбнуться и поделиться теплом с близкими." },
+      { icon: "💎", title: "Скрытый потенциал", desc: "В вас есть талант, который вы не используете. Самое время раскрыть его и показать миру." }
+    ];
+
+    function drawCard() {
+      const randomCard = cards[Math.floor(Math.random() * cards.length)];
+      
+      document.getElementById('card-icon').textContent = randomCard.icon;
+      document.getElementById('card-title').textContent = randomCard.title;
+      document.getElementById('card-desc').textContent = randomCard.desc;
+
+      const resultBox = document.getElementById('ai-result');
+      resultBox.style.display = 'block';
+      
+      // Перезапуск анимации
+      const cardBox = document.querySelector('.card-box');
+      cardBox.style.animation = 'none';
+      cardBox.offsetHeight; /* trigger reflow */
+      cardBox.style.animation = 'slideUp 0.4s ease forwards';
+
+      setTimeout(() => resultBox.scrollIntoView({ behavior: 'smooth', block: 'start' }), 100);
+      if (tg) tg.HapticFeedback.impactOccurred('medium');
+    }
+
+    function shareResult() {
+      const title = document.getElementById('res-title').textContent;
+      const text = `Моё Число Судьбы в ZODIO — ${currentResult} (${title})!\nУзнай и ты свой скрытый потенциал ✨\nhttps://mushakov98-max.github.io/zodio-miniapp/`;
+      const textArea = document.createElement("textarea");
+      textArea.value = text;
+      textArea.style.position = "fixed"; textArea.style.left = "-999999px";
+      document.body.appendChild(textArea);
+      textArea.focus(); textArea.select();
+      try {
+        const successful = document.execCommand('copy');
+        document.body.removeChild(textArea);
+        if (successful) {
+          if (tg) tg.showAlert('Результат скопирован! 📋');
+          else alert('Результат скопирован!');
+        } else throw new Error('Copy failed');
+      } catch (err) {
+        document.body.removeChild(textArea);
+        if (tg) tg.showAlert('Не удалось скопировать.');
+      }
+    }
+  </script>
+</body>
+</html>
