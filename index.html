@@ -299,13 +299,12 @@
         </div>
       </section>
 
-      <!-- Кнопка в группу на главной -->
       <div style="margin-top: 20px;">
         <button class="group-btn" onclick="openGroup()">💬 Вступить в наше сообщество</button>
       </div>
     </div>
 
-    <!-- НУМЕРОЛОГИЯ (с Матрицей) -->
+    <!-- НУМЕРОЛОГИЯ -->
     <div id="screen-numerology" class="screen">
       <button class="back-btn" onclick="goTo('home')">← Назад</button>
       <h1 style="font-size: 28px; margin-bottom: 10px;">Нумерология</h1>
@@ -333,7 +332,6 @@
         <div class="res-card"><div class="res-card-title">💡 Совет</div><p id="res-advice"></p></div>
       </div>
 
-      <!-- Матрица Пифагора -->
       <div style="margin-top: 40px; border-top: 1px solid #303447; padding-top: 20px;">
         <h2 style="font-size: 18px; color: #d8bd91;">Матрица Пифагора (Психоматрица)</h2>
         <p style="color: #aab0c0; font-size: 13px; line-height: 1.5; margin-bottom: 15px;">Глубокий анализ ваших врожденных качеств.</p>
@@ -480,7 +478,6 @@
 
   </main>
 
-  <!-- Нижнее меню -->
   <nav class="bottom-nav">
     <div class="nav-item active" id="nav-home" onclick="goTo('home')"><span class="nav-icon"><svg viewBox="0 0 24 24"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg></span><span>Главная</span></div>
     <div class="nav-item" id="nav-lunar" onclick="goTo('lunar')"><span class="nav-icon">🌙</span><span>Луна</span></div>
@@ -490,7 +487,9 @@
 
   <script>
     const YOUR_TELEGRAM = 'asrtologsergey'; 
-    const YOUR_GROUP_LINK = 'https://t.me/+SrovqZkawkozZDli'; // Ссылка на вашу группу
+    const YOUR_GROUP_LINK = 'https://t.me/+SrovqZkawkozZDli'; 
+    const APP_LINK = 'https://t.me/zodio1'; // ВАША НОВАЯ ССЫЛКА
+    
     const tg = window.Telegram?.WebApp;
     
     // --- ЛОАДЕР ---
@@ -595,7 +594,7 @@
 
     // --- ПОДЕЛИТЬСЯ В ЧАТ ---
     function shareToChat(text) {
-      const fullText = `${text}\n\nРассчитай и ты свой профиль в ZODIO! ✨\nhttps://mushakov98-max.github.io/zodio-miniapp/`;
+      const fullText = `${text}\n\nРассчитай и ты свой профиль в ZODIO! ✨\n${APP_LINK}`;
       if (tg) {
         try {
           tg.switchInlineQuery(fullText, ['users', 'groups']);
